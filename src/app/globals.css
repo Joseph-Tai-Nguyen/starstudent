@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: a deep evening sky with warm star gold. */
+  --color-sky-night: #1d1a4a;
+  --color-sky-dusk: #3b3486;
+  --color-star: #f5b301;
+  --color-star-soft: #fff4cc;
+  --color-paper: #fbf8f3;
+  --color-ink: #1f1d33;
+  --color-ink-soft: #57546e;
+  --color-line: #e7e2d9;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Visible, consistent keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-sky-dusk);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
