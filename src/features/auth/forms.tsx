@@ -65,6 +65,17 @@ export function SignUpForm() {
           className={inputClasses}
         />
       </Field>
+      <p className="text-sm text-ink-soft">
+        By creating an account you agree to the{" "}
+        <Link href="/terms" className="font-bold text-sky-dusk underline-offset-2 hover:underline">
+          Terms of Use
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="font-bold text-sky-dusk underline-offset-2 hover:underline">
+          Privacy Policy
+        </Link>
+        .
+      </p>
       <SubmitButton pending={pending} className="w-full" pendingLabel="Creating account…">
         Create account
       </SubmitButton>

@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { CHILD_VIEW_COOKIE } from "@/lib/auth/constants";
 import { getSupabaseEnv } from "./env";
 
-const PUBLIC_PATHS = ["/", "/sign-in", "/sign-up", "/forgot-password", "/api/health"];
+const PUBLIC_PATHS = ["/", "/sign-in", "/sign-up", "/forgot-password", "/about", "/guide", "/privacy", "/terms", "/api/health"];
 const PUBLIC_PREFIXES = ["/auth/"];
 // Adult-only areas. While a device is in child view these redirect to /kid.
 const ADULT_PREFIXES = [

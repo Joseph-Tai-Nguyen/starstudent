@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { buttonClasses } from "@/components/ui/button";
 import { getCurrentUser, getChildViewId } from "@/lib/auth/session";
 
@@ -48,7 +49,12 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
-        <h2 className="text-2xl font-extrabold">How it works</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl font-extrabold">How it works</h2>
+          <Link href="/guide" className="font-bold text-sky-dusk underline-offset-2 hover:underline">
+            Read the full guide →
+          </Link>
+        </div>
         <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <li key={s.title} className="rounded-2xl border border-line bg-white p-5">
@@ -63,7 +69,15 @@ export default async function Home() {
         <p className="mt-10 text-sm text-ink-soft">
           Kids don&apos;t need an email or their own account. No ads, no public leaderboards.
         </p>
+        <p className="mt-2 text-sm text-ink-soft">
+          A free family project —{" "}
+          <Link href="/about" className="font-bold text-sky-dusk underline-offset-2 hover:underline">
+            read how it started
+          </Link>
+          .
+        </p>
       </section>
+      <SiteFooter className="mt-auto border-t border-line" />
     </main>
   );
 }

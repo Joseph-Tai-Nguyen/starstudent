@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { CreateFamilyForm } from "@/features/workspaces/forms";
 import { getWorkspace, requireUser } from "@/lib/auth/session";
 
@@ -22,6 +23,7 @@ export default async function OnboardingPage() {
         </p>
         <CreateFamilyForm />
       </div>
+      <SiteFooter tone="dark" className="mt-auto pt-10" />
     </main>
   );
 }
