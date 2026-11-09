@@ -1,0 +1,16 @@
+// Cloudflare Workers config for Mission Stars (built with @opennextjs/cloudflare).
+// See docs/deployment-cloudflare.md. Do not put secrets in this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mission-stars",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

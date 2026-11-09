@@ -1,0 +1,4 @@
+# Optional: copy to .dev.vars for `npm run cf:preview` (local Workers runtime).
+# NEXT_PUBLIC_* values are inlined at build time from .env.local / .env, so you
+# normally don't need this file. Never commit .dev.vars.
+NEXTJS_ENV=development

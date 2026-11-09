@@ -11,8 +11,9 @@ export function getSupabaseEnv() {
 
 /**
  * Absolute app origin. Currently unused: it built the links in auth emails, which
- * the app no longer sends (no email provider on the Vercel Hobby setup). Kept for
- * when an SMTP provider is added.
+ * the app no longer sends (no email provider configured). Kept for when an SMTP
+ * provider is added. On Cloudflare Workers there is no equivalent of the Vercel
+ * system URL variables, so set NEXT_PUBLIC_APP_URL explicitly there.
  */
 export function getAppUrl() {
   if (process.env.NEXT_PUBLIC_APP_URL) return process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "");

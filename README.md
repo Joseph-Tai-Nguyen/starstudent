@@ -42,6 +42,7 @@ Demo login (local only): `parent@example.com` / `missionstars`, parent PIN `1234
 ## Deploying
 
 Step-by-step for Supabase and Vercel: **[docs/deployment.md](./docs/deployment.md)**
+Cloudflare Workers (free plan, allows commercial use): **[docs/deployment-cloudflare.md](./docs/deployment-cloudflare.md)**
 
 ## Scripts
 
@@ -74,6 +75,7 @@ See [`.env.example`](./.env.example). Only the Supabase project URL, the publish
 - [`PROJECT_STRUCTURE.md`](./PROJECT_STRUCTURE.md) — where things live
 - [`docs/local-development.md`](./docs/local-development.md) — run and test locally
 - [`docs/deployment.md`](./docs/deployment.md) — deploy to Supabase + Vercel
+- [`docs/deployment-cloudflare.md`](./docs/deployment-cloudflare.md) — deploy to Supabase + Cloudflare Workers
 - [`docs/metrics.md`](./docs/metrics.md) — dashboard metric definitions
 - [`docs/architecture.md`](./docs/architecture.md), [`docs/decisions.md`](./docs/decisions.md), [`docs/roadmap.md`](./docs/roadmap.md)
 
