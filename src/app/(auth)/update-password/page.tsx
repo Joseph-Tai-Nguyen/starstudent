@@ -1,17 +1,7 @@
-import type { Metadata } from "next";
-import { UpdatePasswordForm } from "@/features/auth/forms";
-import { requireUser } from "@/lib/auth/session";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Choose a new password" };
-
-export default async function UpdatePasswordPage() {
-  // Reached from the recovery email link, which signs the user in first.
-  await requireUser();
-  return (
-    <>
-      <h1 className="mb-1 text-2xl font-extrabold">Choose a new password</h1>
-      <p className="mb-6 text-ink-soft">You&apos;ll stay signed in after updating it.</p>
-      <UpdatePasswordForm />
-    </>
-  );
+// Password changes now live in Settings (signed in, adult view only). This route
+// used to be the landing page for emailed reset links, which the app can't send.
+export default function UpdatePasswordPage() {
+  redirect("/settings#password");
 }

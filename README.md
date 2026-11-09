@@ -6,7 +6,7 @@ A responsive, mobile-first web app that helps families turn household responsibi
 
 ## What's in version 0.1
 
-- **Adult accounts** — email/password sign-up, sign-in, sign-out, password reset (Supabase Auth).
+- **Adult accounts** — email/password sign-up, sign-in, sign-out, and signed-in password change (Supabase Auth). The app sends no email, so there's no email confirmation or password-reset link.
 - **Family workspace** — name, timezone, and a parent PIN, created during onboarding.
 - **Child profiles** — managed by the adult (name, avatar, colour). No child email or account.
 - **Missions** — one-time, daily, or specific weekdays; star value; assigned to one or more children; pause, edit, archive. Each scheduled day becomes a dated assignment.

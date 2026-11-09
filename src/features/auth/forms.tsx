@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { Field, fieldProps, inputClasses } from "@/components/ui/field";
-import { FormMessage } from "@/components/ui/misc";
+import { FormMessage, PasswordReminder } from "@/components/ui/misc";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { useFormAction } from "@/components/ui/use-form-action";
-import { requestPasswordReset, signIn, signUp, updatePassword } from "./actions";
+import { changePassword, signIn, signUp } from "./actions";
 
 export function SignInForm({ next, linkError }: { next?: string; linkError?: boolean }) {
   const { state, pending, formRef, onSubmit, errors } = useFormAction(signIn);
@@ -45,7 +45,16 @@ export function SignInForm({ next, linkError }: { next?: string; linkError?: boo
 
 export function SignUpForm() {
   const { state, pending, formRef, onSubmit, errors } = useFormAction(signUp);
-  if (state.ok) return <FormMessage state={state} />;
+  if (state.ok) {
+    return (
+      <div className="space-y-4">
+        <FormMessage state={state} />
+        <Link href="/sign-in" className="inline-block font-bold text-sky-dusk underline-offset-2 hover:underline">
+          Go to sign in
+        </Link>
+      </div>
+    );
+  }
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormMessage state={state} />
@@ -65,6 +74,7 @@ export function SignUpForm() {
           className={inputClasses}
         />
       </Field>
+      <PasswordReminder />
       <p className="text-sm text-ink-soft">
         By creating an account you agree to the{" "}
         <Link href="/terms" className="font-bold text-sky-dusk underline-offset-2 hover:underline">
@@ -89,31 +99,20 @@ export function SignUpForm() {
   );
 }
 
-export function ForgotPasswordForm() {
-  const { state, pending, formRef, onSubmit, errors } = useFormAction(requestPasswordReset);
+export function ChangePasswordForm() {
+  const { state, pending, formRef, onSubmit, errors } = useFormAction(changePassword, { resetOnSuccess: true });
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormMessage state={state} />
-      <Field id="email" label="Email" errors={errors?.email}>
-        <input {...fieldProps("email", errors)} type="email" autoComplete="email" required className={inputClasses} />
+      <Field id="current" label="Current password" errors={errors?.current}>
+        <input
+          {...fieldProps("current", errors)}
+          type="password"
+          autoComplete="current-password"
+          required
+          className={inputClasses}
+        />
       </Field>
-      <SubmitButton pending={pending} className="w-full" pendingLabel="Sending…">
-        Send reset link
-      </SubmitButton>
-      <p className="text-center text-sm">
-        <Link href="/sign-in" className="font-bold text-sky-dusk underline-offset-2 hover:underline">
-          Back to sign in
-        </Link>
-      </p>
-    </form>
-  );
-}
-
-export function UpdatePasswordForm() {
-  const { state, pending, formRef, onSubmit, errors } = useFormAction(updatePassword);
-  return (
-    <form ref={formRef} onSubmit={onSubmit} className="space-y-4" noValidate>
-      <FormMessage state={state} />
       <Field id="password" label="New password" hint="At least 8 characters." errors={errors?.password}>
         <input
           {...fieldProps("password", errors)}
@@ -132,7 +131,7 @@ export function UpdatePasswordForm() {
           className={inputClasses}
         />
       </Field>
-      <SubmitButton pending={pending} className="w-full">Update password</SubmitButton>
+      <SubmitButton pending={pending} pendingLabel="Updating…">Update password</SubmitButton>
     </form>
   );
 }

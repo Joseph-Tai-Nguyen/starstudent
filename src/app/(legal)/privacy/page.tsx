@@ -50,8 +50,8 @@ export default function PrivacyPage() {
 
       <h2>How we use it</h2>
       <p>
-        Only to run the app: signing you in, showing your family&apos;s missions and stars, sending account emails
-        (confirmation and password reset), keeping the service secure, and fixing problems. We don&apos;t sell your
+        Only to run the app: signing you in, showing your family&apos;s missions and stars, keeping the service secure,
+        and fixing problems. The app doesn&apos;t send you emails. We don&apos;t sell your
         information, we don&apos;t show ads, and we don&apos;t use analytics or tracking tools.
       </p>
 
@@ -72,7 +72,6 @@ export default function PrivacyPage() {
         <li>
           <strong>Vercel</strong> — web hosting.
         </li>
-        <li>An email delivery provider for account emails.</li>
       </ul>
       <p>
         These providers may store or process data outside your province or country. Data is only visible to the adults

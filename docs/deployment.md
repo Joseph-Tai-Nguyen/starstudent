@@ -62,41 +62,23 @@ Then open **Advisors → Security Advisor** in the dashboard and confirm there a
 
 The app sends links back to `<app URL>/auth/confirm`; if that URL isn't allowed here, Supabase falls back to the Site URL and the link won't sign the user in.
 
-### 1.5 Configure email sign-in
+### 1.5 Configure email sign-in (no outgoing email)
+
+The app is hosted on the Vercel Hobby plan with **no email provider**, so it never relies on sending email: no confirmation links and no password-reset links. Parents sign up and go straight to onboarding; they can change their password only while signed in (**Settings → Password**). The sign-up form and onboarding remind them of this, and `/forgot-password` explains it.
 
 **Authentication → Sign In / Providers → Email**
 
-- Email provider: **enabled**
-- **Confirm email: on** (recommended for production). New users see "Check your email…" after sign-up and land on onboarding after clicking the link.
+- Email provider: **enabled** (email + password is still the sign-in method).
+- **Confirm email: off** — required. If it's on, Supabase waits for a confirmation email that never arrives and the new account can't sign in.
 - Minimum password length: **8** (matches the app's validation).
 
-### 1.6 Email templates (recommended)
+### 1.6 Email templates and delivery (not used)
 
-The default templates work, with one catch: the confirmation link must be opened **in the same browser** that submitted the form (PKCE flow). Parents often sign up on a laptop and tap the email on their phone, so it's worth switching to token-hash links, which work on any device.
+The token-hash templates in `supabase/templates/` and the `/auth/confirm` route are kept only for a future setup with a custom SMTP provider (e.g. Resend, Postmark, Amazon SES under **Authentication → Emails → SMTP Settings**). Re-enabling email would also mean bringing back a forgot-password flow; until then, leave them alone.
 
-**Authentication → Emails → Templates** — paste the HTML from `supabase/templates/confirmation.html` and `supabase/templates/recovery.html` (the local stack uses the same files, so you can test them in Mailpit first). The important part is the link:
+If a parent is locked out, an admin can help from the Supabase dashboard (**Authentication → Users**) after confirming the request came from the account's email address.
 
-*Confirm signup* — replace the link with:
-
-```html
-<h2>Confirm your email</h2>
-<p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email">Confirm your email and set up your family</a></p>
-```
-
-*Reset password* — replace the link with:
-
-```html
-<h2>Reset your password</h2>
-<p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery">Choose a new password</a></p>
-```
-
-`{{ .RedirectTo }}` is the URL the app passed (`<app URL>/auth/confirm?next=…`), so these links also work for preview deployments. This relies on step 1.4 — if the URL isn't in the Redirect URLs list, the link breaks.
-
-### 1.7 Email delivery (before real users)
-
-Supabase's built-in email sender is for testing: it's heavily rate-limited and may only deliver to your team's addresses. Before inviting real families, set up a custom SMTP provider (e.g. Resend, Postmark, Amazon SES) under **Authentication → Emails → SMTP Settings**, and check the current limits in the Supabase docs.
-
-### 1.8 Plan limits
+### 1.7 Plan limits
 
 Free projects can be paused after a period of inactivity, and backup/restore options vary by plan. Check the current Supabase pricing page before relying on the free tier for real family data.
 
@@ -121,7 +103,7 @@ Free projects can be paused after a period of inactivity, and backup/restore opt
 Notes:
 
 - Vercel warns that the `NEXT_PUBLIC_` prefix exposes a value to the browser. That's expected for all three variables above. **Keep the prefix and choose the "Config" (non-secret) type** when Vercel asks. The app reads them in the browser and in the proxy, and Row Level Security protects the data, not these values. Never accept this for a secret: if Vercel ever shows the warning for a service-role/secret key or a database password, don't add that variable.
-- Leave `NEXT_PUBLIC_APP_URL` **unset for Preview**. The app then uses Vercel's `VERCEL_BRANCH_URL` system variable so auth emails link back to the preview itself. (System variables are exposed by default; if you turned that off, turn it back on under Project Settings → Environment Variables.)
+- Leave `NEXT_PUBLIC_APP_URL` **unset for Preview**. The app then uses Vercel's `VERCEL_BRANCH_URL` system variable so any absolute links point back to the preview itself. (System variables are exposed by default; if you turned that off, turn it back on under Project Settings → Environment Variables.)
 - If you created a staging Supabase project, give **Preview** the staging URL and key instead.
 - `NEXT_PUBLIC_*` values are baked in at build time. After changing one, **redeploy**.
 - Do not add a Supabase secret/service-role key or database password to Vercel. The app doesn't use them.
@@ -134,9 +116,9 @@ Notes:
 
 1. Click **Deploy** (or push to `main`; every push redeploys, every PR gets a preview URL).
 2. Check `https://<your-app>/api/health` returns `{"status":"ok"}`.
-3. Sign up with a real email → confirm via the email → you should land on **Set up your family**.
+3. Sign up → you should land straight on **Set up your family**, with the "Remember your password" notice.
 4. Walk through: add a child → create a mission → open the child's view → "I did it!" → leave with the PIN → approve in Reviews → check the dashboard.
-5. Try "Forgot password?" and make sure the email link lands on **Choose a new password**.
+5. In **Settings → Password**, change the password (current password required), sign out, and sign back in with the new one.
 
 If the production URL Vercel gave you differs from what you put in 1.4 / 2.2, fix both (Supabase Site URL + Redirect URLs, and `NEXT_PUBLIC_APP_URL`) and redeploy.
 
@@ -165,9 +147,8 @@ Never change production schema by hand in the dashboard — it puts the database
 
 ## Pre-launch checklist
 
-- [ ] Confirm email is on; custom SMTP configured and tested.
+- [ ] Confirm email is **off** (the app can't send email).
 - [ ] Site URL and Redirect URLs match the real domain.
-- [ ] Email templates use token-hash links (1.6) and were tested on a second device.
 - [ ] Security Advisor shows no RLS warnings; `npm run db:test` passes.
 - [ ] Only `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `NEXT_PUBLIC_APP_URL` are set in Vercel.
 - [ ] Previews use a staging Supabase project (or you accept that previews hit production data).
@@ -178,9 +159,7 @@ Never change production schema by hand in the dashboard — it puts the database
 
 | Symptom | Likely cause / fix |
 | --- | --- |
-| Email links point to `localhost:3000` | Supabase **Site URL** still set to localhost, or `NEXT_PUBLIC_APP_URL` wrong in Vercel (redeploy after fixing). |
-| "That link is invalid or has expired" | Link opened in a different browser with default templates → apply 1.6. Or the link was already used / is older than the expiry. |
-| Sign-up says "Check your email" but nothing arrives | Built-in sender limits → configure SMTP (1.7). Check spam. |
+| After sign-up the parent sees "Your account was created…" instead of onboarding, then sign-in says the account isn't activated | **Confirm email** is still on in Supabase → turn it off (1.5). For accounts already stuck, confirm them under **Authentication → Users**. |
 | "Something went wrong" on every page after sign-in | Migrations not applied → `npx supabase db push`. Check `npx supabase migration list`. |
 | Vercel build fails on type errors after a migration | Regenerate types locally with `npm run db:types` and commit. |
 | Sign-in works on production but not previews | Preview URL pattern missing from Supabase Redirect URLs, or Preview env vars not set. |

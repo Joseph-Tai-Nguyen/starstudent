@@ -78,7 +78,7 @@ It has two children (Ava, Leo), three missions, three rewards, and about a week 
 
 ### Try the whole flow with a fresh account
 
-1. **Sign up** at `/sign-up`. Locally, email confirmation is off, so you go straight to onboarding. (Emails such as password resets appear in Mailpit at http://127.0.0.1:54324.)
+1. **Sign up** at `/sign-up`. Locally, email confirmation is off, so you go straight to onboarding. The app sends no email (production has no email provider), so there's no reset link; change the password in **Settings → Password** while signed in.
 2. **Create your family**: name, timezone, and a 4–6 digit parent PIN.
 3. **Add a child** on the Children page.
 4. **Create a mission** (Missions → New mission). A one-time mission due today shows up immediately.

@@ -8,8 +8,8 @@
 │   ├── app/
 │   │   ├── page.tsx                 # landing (redirects signed-in users)
 │   │   ├── layout.tsx, globals.css  # root layout, design tokens
-│   │   ├── (auth)/                  # sign-in, sign-up, forgot-password, update-password
-│   │   ├── auth/confirm/route.ts    # email link handler (PKCE code or token_hash)
+│   │   ├── (auth)/                  # sign-in, sign-up, forgot-password (notice only), update-password (→ /settings)
+│   │   ├── auth/confirm/route.ts    # email link handler — unused while the app sends no email
 │   │   ├── onboarding/              # create family (name, timezone, parent PIN)
 │   │   ├── (adult)/                 # dashboard, reviews, missions, children, rewards, settings
 │   │   ├── kid/                     # child view: missions, rewards, PIN exit, cookie reset
@@ -31,7 +31,7 @@
 │   ├── config.toml                  # local stack config
 │   ├── migrations/                  # schema, RLS, grants, domain functions
 │   ├── tests/database/              # pgTAP tests (npm run db:test)
-│   ├── templates/                   # auth email templates (copy to hosted project)
+│   ├── templates/                   # auth email templates — unused while the app sends no email
 │   └── seed.sql                     # local demo data only
 ├── docs/                            # local-development, deployment, metrics, architecture, decisions, roadmap
 ├── AGENTS.md / agents.md / CLAUDE.md

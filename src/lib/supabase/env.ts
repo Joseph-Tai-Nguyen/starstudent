@@ -9,7 +9,11 @@ export function getSupabaseEnv() {
   return { url, key };
 }
 
-/** Absolute origin used in auth emails (confirmation and password reset links). */
+/**
+ * Absolute app origin. Currently unused: it built the links in auth emails, which
+ * the app no longer sends (no email provider on the Vercel Hobby setup). Kept for
+ * when an SMTP provider is added.
+ */
 export function getAppUrl() {
   if (process.env.NEXT_PUBLIC_APP_URL) return process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "");
   if (process.env.VERCEL_BRANCH_URL) return `https://${process.env.VERCEL_BRANCH_URL}`;

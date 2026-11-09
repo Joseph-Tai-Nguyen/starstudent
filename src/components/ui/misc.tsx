@@ -56,6 +56,19 @@ export function FormMessage({ state }: { state: ActionState | undefined }) {
   return null;
 }
 
+/**
+ * The app can't send email (no mail provider on the current hosting plan), so a
+ * forgotten password can't be reset by email. Shown wherever that matters.
+ */
+export function PasswordReminder({ className = "" }: { className?: string }) {
+  return (
+    <p role="note" className={`rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 ${className}`}>
+      <strong>Remember your password:</strong> the system can&apos;t send emails to reset it. You can only change your
+      password after you sign in successfully (Settings → Password).
+    </p>
+  );
+}
+
 export function StarCount({
   value,
   size = "md",
