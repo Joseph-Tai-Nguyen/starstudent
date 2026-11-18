@@ -25,7 +25,7 @@ Computed by the `dashboard_metrics(workspace, from, to, child)` Postgres functio
 
 ## Assignment generation
 
-Recurring missions are templates. Dated `mission_assignments` are created on demand by `ensure_assignments()` — when the child view loads (last 7 days) and when the dashboard loads (the selected range). Assignments are never created:
+Recurring missions are templates. Dated `mission_assignments` are created on demand by `ensure_assignments()` — when the child view loads (last 31 days: today plus 30 earlier days, so one-time and specific-weekday missions can still be finished; earlier daily missions are only shown for the past week) and when the dashboard loads (the selected range). Assignments are never created:
 
 - for future dates,
 - for dates before the child was linked to the mission (editing a mission doesn't create back-dated chores),
