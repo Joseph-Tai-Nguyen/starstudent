@@ -142,6 +142,7 @@ export default function GuidePage() {
         </li>
         <li>
           <strong>Missed one yesterday?</strong> Look under <em>Still time to finish</em>. You can still do it.
+          Every-day missions stay there for a week, and other missions for a month. Tap a day or month to open it.
         </li>
       </ol>
 
