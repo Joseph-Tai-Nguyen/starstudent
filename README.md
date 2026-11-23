@@ -76,6 +76,7 @@ See [`.env.example`](./.env.example). Only the Supabase project URL, the publish
 - [`docs/deployment.md`](./docs/deployment.md) — deploy to Supabase + Vercel
 - [`docs/metrics.md`](./docs/metrics.md) — dashboard metric definitions
 - [`docs/architecture.md`](./docs/architecture.md), [`docs/decisions.md`](./docs/decisions.md), [`docs/roadmap.md`](./docs/roadmap.md)
+- [`docs/git-workflow.md`](./docs/git-workflow.md) — push rejections and keeping `cloudflare-workers` in sync with `main`
 
 ## Principles
 
