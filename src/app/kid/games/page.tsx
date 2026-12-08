@@ -55,6 +55,9 @@ export default async function KidGamesHubPage() {
   const readingCompletions = allProgress
     .filter((p) => p.game_type === "reading_en" || p.game_type === "reading_fr")
     .reduce((sum, p) => sum + p.completions_count, 0);
+  const writingCompletions = allProgress
+    .filter((p) => p.game_type === "writing_en" || p.game_type === "writing_fr")
+    .reduce((sum, p) => sum + p.completions_count, 0);
 
   const todayBonuses = bonusRes.data ?? [];
   const pendingCount = todayBonuses.filter((b) => b.status === "pending").length;
@@ -135,7 +138,7 @@ export default async function KidGamesHubPage() {
           <h2 id="games-heading" className="text-xl font-black text-white">
             Choose a game
           </h2>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2">
             <Link
               href="/kid/games/math"
               className="kid-touch group flex flex-col rounded-3xl bg-white p-6 shadow-xl transition-transform hover:scale-[1.01]"
@@ -174,13 +177,13 @@ export default async function KidGamesHubPage() {
                   </span>
                 ) : null}
               </div>
-              <h3 className="mt-4 text-2xl font-black text-ink">Coloring Studio</h3>
+              <h3 className="mt-4 text-2xl font-black text-ink">Colouring Studio</h3>
               <p className="mt-1 flex-1 text-base font-semibold text-ink-soft">
                 Tap-to-fill paint bucket, crayons, rainbow brush, and Apple Pencil drawing across Animals, Fairy Tales,
                 Vehicles, and Dinos!
               </p>
               <span className="mt-5 inline-flex min-h-12 items-center justify-center rounded-2xl bg-star px-5 text-lg font-black text-sky-night group-hover:bg-amber-400">
-                Start Coloring →
+                Start Colouring →
               </span>
             </Link>
 
@@ -204,10 +207,37 @@ export default async function KidGamesHubPage() {
                   ? "Écoute, syllabes, mots avec accents et petites phrases en français !"
                   : settings.preferred_language === "en"
                     ? "Listen & match, word building tiles, and fun beginner sentences in English!"
-                    : "Listen & match, word-building tiles, and short stories in English 🇬🇧 & Français 🇫🇷!"}
+                    : "Listen & match, word-building tiles, and short stories in English & Français!"}
               </p>
               <span className="mt-5 inline-flex min-h-12 items-center justify-center rounded-2xl bg-star px-5 text-lg font-black text-sky-night group-hover:bg-amber-400">
                 Start Reading →
+              </span>
+            </Link>
+
+            <Link
+              href="/kid/games/writing"
+              className="kid-touch group flex flex-col rounded-3xl bg-white p-6 shadow-xl transition-transform hover:scale-[1.01]"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span aria-hidden="true" className="text-5xl">
+                  ✏️
+                </span>
+                {writingCompletions > 0 ? (
+                  <span className="rounded-full bg-star-soft px-3 py-1 text-sm font-black text-amber-950">
+                    🏆 {writingCompletions} {writingCompletions === 1 ? "trophy" : "trophies"}
+                  </span>
+                ) : null}
+              </div>
+              <h3 className="mt-4 text-2xl font-black text-ink">Writing &amp; Tracing</h3>
+              <p className="mt-1 flex-1 text-base font-semibold text-ink-soft">
+                {settings.preferred_language === "fr"
+                  ? "Trace les lettres, les accents et les premiers mots avec ton Apple Pencil !"
+                  : settings.preferred_language === "en"
+                    ? "Trace uppercase letters, lowercase letters, and first words with Apple Pencil or finger!"
+                    : "Trace ABCs, French accents, and first words with Apple Pencil in English & Français!"}
+              </p>
+              <span className="mt-5 inline-flex min-h-12 items-center justify-center rounded-2xl bg-star px-5 text-lg font-black text-sky-night group-hover:bg-amber-400">
+                Start Writing →
               </span>
             </Link>
           </div>

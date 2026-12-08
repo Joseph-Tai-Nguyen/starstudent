@@ -11,7 +11,7 @@ export const MATH_LEVEL_INFO = [
 
 export const GAME_TYPE_LABELS: Record<GameType, { title: string; icon: string; href: string }> = {
   math: { title: "Math Challenges", icon: "🔢", href: "/kid/games/math" },
-  coloring: { title: "Coloring Studio", icon: "🎨", href: "/kid/games/coloring" },
+  coloring: { title: "Colouring Studio", icon: "🎨", href: "/kid/games/coloring" },
   reading_en: { title: "English Reading", icon: "📖", href: "/kid/games/reading" },
   reading_fr: { title: "Lecture (Français)", icon: "📖", href: "/kid/games/reading" },
   writing_en: { title: "English Writing", icon: "✏️", href: "/kid/games/writing" },
@@ -42,7 +42,7 @@ export function buildBonusSummary(input: {
 
   if (input.gameType === "coloring") {
     const page = getColoringPage(input.itemKey);
-    return page ? `Coloring · ${page.titleEn}` : "Coloring Studio · Artwork finished";
+    return page ? `Colouring · ${page.titleEn}` : "Colouring Studio · Artwork finished";
   }
 
   if (input.gameType === "reading_en" || input.gameType === "reading_fr") {
@@ -53,8 +53,14 @@ export function buildBonusSummary(input: {
       : `English Reading · Level ${lvl}${outOf}`;
   }
 
-  const meta = GAME_TYPE_LABELS[input.gameType];
-  return `${meta.title} · Completed round`;
+  if (input.gameType === "writing_en" || input.gameType === "writing_fr") {
+    const lvl = input.level ?? parseLevelFromKey(input.itemKey) ?? 1;
+    return input.gameType === "writing_fr"
+      ? `Écriture (Français) · Niveau ${lvl} (série terminée)`
+      : `English Writing · Level ${lvl} (set complete)`;
+  }
+
+  return "Play & Learn · Completed round";
 }
 
 function parseLevelFromKey(itemKey: string): number | null {
@@ -78,7 +84,7 @@ export function describeContinueItem(gameType: GameType, itemKey: string, progre
   if (gameType === "coloring") {
     const page = getColoringPage(itemKey);
     return {
-      title: page ? `Coloring: ${page.titleEn}` : base.title,
+      title: page ? `Colouring: ${page.titleEn}` : base.title,
       subtitle: "Tap to finish your artwork!",
       icon: base.icon,
       href: page ? `/kid/games/coloring/${page.id}` : base.href,
@@ -92,6 +98,16 @@ export function describeContinueItem(gameType: GameType, itemKey: string, progre
       subtitle: `${progressPercent}% done — tap to continue`,
       icon: base.icon,
       href: `/kid/games/reading?lang=${isFr ? "fr" : "en"}&level=${lvl}&resume=1`,
+    };
+  }
+  if (gameType === "writing_en" || gameType === "writing_fr") {
+    const lvl = parseLevelFromKey(itemKey) ?? 1;
+    const isFr = gameType === "writing_fr";
+    return {
+      title: isFr ? `Écriture (Français) · Niveau ${lvl}` : `English Writing · Level ${lvl}`,
+      subtitle: `${progressPercent}% done — tap to keep tracing`,
+      icon: base.icon,
+      href: `/kid/games/writing?lang=${isFr ? "fr" : "en"}&level=${lvl}`,
     };
   }
   return {

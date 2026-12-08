@@ -36,9 +36,9 @@ export function ColoringGallery({
           >
             ← Play &amp; Learn
           </Link>
-          <h1 className="mt-3 text-3xl font-black text-white">🎨 Coloring Studio</h1>
+          <h1 className="mt-3 text-3xl font-black text-white">🎨 Colouring Studio</h1>
           <p className="mt-0.5 text-base font-semibold text-white/80">
-            Pick a category and tap any picture to start coloring!
+            Pick a category and tap any picture to start colouring!
           </p>
         </div>
       </div>
@@ -46,7 +46,7 @@ export function ColoringGallery({
       {/* Category Filter Tabs */}
       <div
         role="tablist"
-        aria-label="Coloring categories"
+        aria-label="Colouring categories"
         className="flex flex-wrap gap-2"
       >
         <button

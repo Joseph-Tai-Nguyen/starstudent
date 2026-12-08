@@ -1,9 +1,9 @@
 import type { LiteracyDataset } from "./types";
 
 /**
- * Original curated beginner French literacy pack (ages 5–8) covering basic
- * syllables, everyday vocabulary, accented characters (é, è, ê, ç, à, ô), and
- * short beginner sentences.
+ * Original curated beginner Canadian-French literacy pack (ages 5–8) covering
+ * basic syllables, everyday Canadian & French Immersion vocabulary, accented
+ * characters (é, è, ê, î, ô, ù, ç, à, â), and short beginner sentences.
  */
 export const FRENCH_DATASET: LiteracyDataset = {
   lang: "fr",
@@ -24,7 +24,9 @@ export const FRENCH_DATASET: LiteracyDataset = {
     { id: "fr1-livre", word: "livre", emoji: "📖", hint: "li · vre", spokenExample: "livre. Je lis un livre." },
     { id: "fr1-pain", word: "pain", emoji: "🥖", hint: "p · ain", spokenExample: "pain. Du bon pain chaud." },
     { id: "fr1-lait", word: "lait", emoji: "🥛", hint: "l · ait", spokenExample: "lait. Un verre de lait." },
-    { id: "fr1-bus", word: "bus", emoji: "🚌", hint: "b · u · s", spokenExample: "bus. Le bus jaune." },
+    { id: "fr1-patin", word: "patin", emoji: "⛸️", hint: "pa · tin", spokenExample: "patin. Je fais du patin sur la glace." },
+    { id: "fr1-tuque", word: "tuque", emoji: "🧶", hint: "tu · que", spokenExample: "tuque. Mets ta tuque chaude en hiver." },
+    { id: "fr1-ile", word: "île", emoji: "🏝️", hint: "î · le", spokenExample: "île. Une petite île verte." },
     { id: "fr1-train", word: "train", emoji: "🚂", hint: "tr · ain", spokenExample: "train. Le train roule vite." },
     { id: "fr1-main", word: "main", emoji: "✋", hint: "m · ain", spokenExample: "main. Lève la main." },
     { id: "fr1-pied", word: "pied", emoji: "🦶", hint: "p · ied", spokenExample: "pied. Tape du pied." },
@@ -57,6 +59,9 @@ export const FRENCH_DATASET: LiteracyDataset = {
     { id: "fr2-chateau", word: "château", emoji: "🏰", hint: "châ · teau", spokenExample: "château. Un château magique." },
     { id: "fr2-neige", word: "neige", emoji: "❄️", hint: "nei · ge", spokenExample: "neige. La neige tombe doucement." },
     { id: "fr2-jardin", word: "jardin", emoji: "🌻", hint: "jar · din", spokenExample: "jardin. Des fleurs dans le jardin." },
+    { id: "fr2-autobus", word: "autobus", emoji: "🚌", hint: "au · to · bus", spokenExample: "autobus. L'autobus jaune va à l'école." },
+    { id: "fr2-erable", word: "érable", emoji: "🍁", hint: "é · ra · ble", spokenExample: "érable. Une belle feuille d'érable." },
+    { id: "fr2-castor", word: "castor", emoji: "🦫", hint: "cas · tor", spokenExample: "castor. Le castor construit un barrage." },
     { id: "fr2-eleph", word: "éléphant", emoji: "🐘", hint: "é · lé · phant", spokenExample: "éléphant. Le grand éléphant gris." },
   ],
   level3: [
@@ -64,7 +69,7 @@ export const FRENCH_DATASET: LiteracyDataset = {
       id: "fr3-1",
       template: "Le petit ___ dort sur le tapis.",
       answer: "chat",
-      distractors: ["bus", "pain", "livre"],
+      distractors: ["patin", "pain", "livre"],
       emoji: "🐱",
       spokenFull: "Le petit chat dort sur le tapis.",
     },
@@ -168,7 +173,7 @@ export const FRENCH_DATASET: LiteracyDataset = {
       id: "fr3-14",
       template: "Je lis une belle histoire dans ce ___.",
       answer: "livre",
-      distractors: ["lait", "chat", "bus"],
+      distractors: ["lait", "chat", "patin"],
       emoji: "📖",
       spokenFull: "Je lis une belle histoire dans ce livre.",
     },

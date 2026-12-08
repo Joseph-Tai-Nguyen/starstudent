@@ -45,8 +45,11 @@ describe("literacy datasets", () => {
   verifyDataset(ENGLISH_DATASET);
   verifyDataset(FRENCH_DATASET);
 
-  it("includes French accented characters in the French dataset", () => {
-    const allFrWords = [...FRENCH_DATASET.level1, ...FRENCH_DATASET.level2].map((w) => w.word).join(" ");
-    expect(allFrWords).toMatch(/[éèêçàâ]/);
+  it("includes Canadian-French vocabulary and accented characters", () => {
+    const allFrWords = [...FRENCH_DATASET.level1, ...FRENCH_DATASET.level2].map((w) => w.word);
+    expect(allFrWords.join(" ")).toMatch(/[éèêîçàâ]/);
+    expect(allFrWords).toContain("autobus");
+    expect(allFrWords).toContain("érable");
+    expect(allFrWords).toContain("castor");
   });
 });

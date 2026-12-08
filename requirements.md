@@ -76,7 +76,7 @@
 
 ### Play & Learn games and time limits
 - **FR-060:** The child view includes a Play & Learn area optimized for tablets (such as iPad Pro 11") and children aged 5+.
-- **FR-061:** Play & Learn includes Math Challenges (progressive levels with Practice Quest and solo personal-best Star Sprint), with Coloring and English/French Reading & Writing added in subsequent phases.
+- **FR-061:** Play & Learn includes Math Challenges (progressive levels with Practice Quest and solo personal-best Star Sprint), Colouring Studio (categorized public-domain line art with paint-bucket fill and Apple Pencil drawing), English & French Reading Challenges, and English & French Writing & Tracing (single-line guides with Apple Pencil).
 - **FR-062:** Game progress is saved automatically in compact form so children can pause and resume later.
 - **FR-063:** Adults can configure separate weekday and weekend daily play time limits per child; only Play & Learn pages count toward and are locked by the limit (Missions and Rewards remain accessible).
 - **FR-064:** Play time is measured server-side via heartbeats; adults can grant extra minutes for the day inline using the rate-limited parent PIN, or reset today's timer from the child's profile.

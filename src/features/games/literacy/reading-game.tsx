@@ -325,7 +325,7 @@ export function ReadingGame({
                   lang === "en" ? "bg-star text-sky-night shadow" : "text-white hover:bg-white/15"
                 }`}
               >
-                🇬🇧 English
+                EN · English
               </button>
               <button
                 type="button"
@@ -340,7 +340,7 @@ export function ReadingGame({
                   lang === "fr" ? "bg-star text-sky-night shadow" : "text-white hover:bg-white/15"
                 }`}
               >
-                🇫🇷 Français
+                FR · Français
               </button>
             </div>
           ) : null}

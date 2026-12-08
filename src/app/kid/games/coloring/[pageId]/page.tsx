@@ -6,7 +6,7 @@ import { resolveGameSettings } from "@/features/games/settings";
 import { requireChildView } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: "Coloring" };
+export const metadata = { title: "Colouring" };
 
 export default async function KidColoringPage({ params }: PageProps<"/kid/games/coloring/[pageId]">) {
   const { child } = await requireChildView();

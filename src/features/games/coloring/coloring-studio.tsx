@@ -541,7 +541,7 @@ export function ColoringStudio({
                 ? `Trophy earned! (You've already sent all ${doneResult.daily_cap} bonus requests for today.)`
                 : dailyBonusCap === 0
                   ? "Trophy saved!"
-                  : "Great coloring!"}
+                  : "Great colouring!"}
           </p>
           <div className="flex gap-2">
             <button
@@ -549,7 +549,7 @@ export function ColoringStudio({
               onClick={() => setDoneResult(null)}
               className={buttonClasses("secondary", "sm", "kid-touch")}
             >
-              Keep coloring
+              Keep colouring
             </button>
             <Link href="/kid/games/coloring" className={buttonClasses("primary", "sm", "kid-touch")}>
               Pick another page
@@ -641,7 +641,7 @@ export function ColoringStudio({
             {...pencil.bind}
             className="draw-surface relative aspect-[4/3] w-full cursor-crosshair bg-white"
             role="application"
-            aria-label={`Coloring canvas for ${page.titleEn}`}
+            aria-label={`Colouring canvas for ${page.titleEn}`}
           >
             {/* Layer 1: Paint-bucket fills */}
             <canvas
@@ -672,7 +672,7 @@ export function ColoringStudio({
             ) : null}
             {loadError ? (
               <div className="absolute inset-0 flex items-center justify-center bg-white p-6 text-center text-lg font-bold text-rose-700">
-                Couldn&apos;t load this coloring page. Try another one!
+                Couldn&apos;t load this colouring page. Try another one!
               </div>
             ) : null}
           </div>
@@ -680,7 +680,7 @@ export function ColoringStudio({
 
         {/* Right Color Palette Rail (bottom dock on portrait/phone) */}
         <div
-          aria-label="Color palette"
+          aria-label="Colour palette"
           className="grid grid-cols-8 gap-2 rounded-3xl bg-white/10 p-2.5 lg:grid-cols-2"
         >
           {PALETTE.map((swatch) => {
