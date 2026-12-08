@@ -72,9 +72,10 @@ export default function GuidePage() {
       <h3>5. Play &amp; Learn and daily time limits</h3>
       <ul>
         <li>
-          Inside the child view, tap <strong>Play &amp; Learn</strong> for age-appropriate learning games (Math
-          Challenges, Coloring Studio with Apple Pencil support, and English &amp; French Reading Challenges). Progress
-          saves automatically so children can stop and pick up right where they left off.
+          Inside the child view, tap <strong>Play &amp; Learn</strong> for age-appropriate learning games: Math
+          Challenges, Colouring Studio, English &amp; French Reading, and English &amp; French Writing &amp; Tracing
+          (with Apple Pencil support on iPad). Progress saves automatically so children can stop and pick up right where
+          they left off.
         </li>
         <li>
           On a child&apos;s <strong>Profile &amp; stars</strong> page, set separate <strong>weekday</strong> and{" "}

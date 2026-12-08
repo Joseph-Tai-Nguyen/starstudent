@@ -3,7 +3,7 @@ import { GamePageGate } from "@/features/games/game-page-gate";
 import { requireChildView } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: "Coloring Studio" };
+export const metadata = { title: "Colouring Studio" };
 
 export default async function KidColoringGalleryPage() {
   const { child } = await requireChildView();
