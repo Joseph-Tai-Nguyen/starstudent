@@ -15,11 +15,12 @@ Computed by the `dashboard_metrics(workspace, from, to, child)` Postgres functio
 | --- | --- | --- |
 | Missions completed | Submissions with status `approved` | `reviewed_at` in range |
 | Completion rate | Approved assignments ÷ non-cancelled assignments due in the range, up to today. Declined-then-not-redone and never-submitted assignments count as not completed. Shows "—" when nothing was due. | `due_on` in range, capped at today |
-| Stars earned | Sum of `earn` ledger entries | `created_at` in range |
+| Stars earned | Sum of `earn` ledger entries (approved missions only) | `created_at` in range |
+| Game bonus stars | Sum of `game_bonus` ledger entries (approved Play & Learn bonuses) | `created_at` in range |
 | Stars spent | Sum of `spend` ledger entries, shown as a positive number | `created_at` in range |
 | Adjustments | Net sum of `adjustment` and `reversal` entries | `created_at` in range |
 | Rewards redeemed | Redemptions with status `approved` | `reviewed_at` in range |
-| Waiting for review | Pending submissions | Current state (ignores dates) |
+| Waiting for review | Pending mission submissions + pending Play & Learn bonus requests | Current state (ignores dates) |
 | Reward requests | Pending redemptions | Current state (ignores dates) |
 | Balance now (per child) | Sum of all ledger entries for the child | All time |
 

@@ -23,7 +23,85 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "child_profiles": {
+            "child_game_progress": {
+                  Row: {
+                    "best_score": number,"child_id": string,"completed_at": string | null,"completions_count": number,"game_type": string,"id": string,"item_key": string,"progress_percent": number,"state_json": NonNullable<Json>,"status": string,"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_score"?: number,"child_id": string,"completed_at"?: string | null,"completions_count"?: number,"game_type": string,"id"?: string,"item_key": string,"progress_percent"?: number,"state_json"?: NonNullable<Json>,"status"?: string,"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "best_score"?: number,"child_id"?: string,"completed_at"?: string | null,"completions_count"?: number,"game_type"?: string,"id"?: string,"item_key"?: string,"progress_percent"?: number,"state_json"?: NonNullable<Json>,"status"?: string,"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "child_game_progress_child_id_workspace_id_fkey"
+      columns: ["child_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_balances"
+      referencedColumns: ["child_id","workspace_id"]
+    },{
+      foreignKeyName: "child_game_progress_child_id_workspace_id_fkey"
+      columns: ["child_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_profiles"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"child_game_settings": {
+                  Row: {
+                    "bonus_star_value": number,"child_id": string,"daily_bonus_cap": number,"daily_limit_minutes": number | null,"math_level": number,"preferred_language": string,"reading_level": number,"updated_at": string,"weekend_limit_minutes": number | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bonus_star_value"?: number,"child_id": string,"daily_bonus_cap"?: number,"daily_limit_minutes"?: number | null,"math_level"?: number,"preferred_language"?: string,"reading_level"?: number,"updated_at"?: string,"weekend_limit_minutes"?: number | null,"workspace_id": string
+                  }
+                  Update: {
+                    "bonus_star_value"?: number,"child_id"?: string,"daily_bonus_cap"?: number,"daily_limit_minutes"?: number | null,"math_level"?: number,"preferred_language"?: string,"reading_level"?: number,"updated_at"?: string,"weekend_limit_minutes"?: number | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "child_game_settings_child_id_workspace_id_fkey"
+      columns: ["child_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_balances"
+      referencedColumns: ["child_id","workspace_id"]
+    },{
+      foreignKeyName: "child_game_settings_child_id_workspace_id_fkey"
+      columns: ["child_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_profiles"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"child_game_usage_daily": {
+                  Row: {
+                    "bonus_minutes": number,"child_id": string,"last_heartbeat_at": string | null,"seconds_used": number,"updated_at": string,"usage_date": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bonus_minutes"?: number,"child_id": string,"last_heartbeat_at"?: string | null,"seconds_used"?: number,"updated_at"?: string,"usage_date": string,"workspace_id": string
+                  }
+                  Update: {
+                    "bonus_minutes"?: number,"child_id"?: string,"last_heartbeat_at"?: string | null,"seconds_used"?: number,"updated_at"?: string,"usage_date"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "child_game_usage_daily_child_id_workspace_id_fkey"
+      columns: ["child_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_balances"
+      referencedColumns: ["child_id","workspace_id"]
+    },{
+      foreignKeyName: "child_game_usage_daily_child_id_workspace_id_fkey"
+      columns: ["child_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_profiles"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"child_profiles": {
                   Row: {
                     "archived_at": string | null,"avatar": string,"color": string,"created_at": string,"display_name": string,"id": string,"updated_at": string,"workspace_id": string
                   }
@@ -41,6 +119,38 @@ export type Database = {
 isOneToOne: false
       referencedRelation: "workspaces"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"game_bonus_requests": {
+                  Row: {
+                    "child_id": string,"feedback": string | null,"game_type": string,"id": string,"progress_id": string,"requested_at": string,"requested_by": string,"requested_on": string,"reviewed_at": string | null,"reviewed_by": string | null,"round_no": number,"star_value": number,"stars_awarded": number | null,"status": Database["public"]['Enums']["review_status"],"summary": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "child_id": string,"feedback"?: string | null,"game_type": string,"id"?: string,"progress_id": string,"requested_at"?: string,"requested_by": string,"requested_on": string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"round_no": number,"star_value": number,"stars_awarded"?: number | null,"status"?: Database["public"]['Enums']["review_status"],"summary": string,"workspace_id": string
+                  }
+                  Update: {
+                    "child_id"?: string,"feedback"?: string | null,"game_type"?: string,"id"?: string,"progress_id"?: string,"requested_at"?: string,"requested_by"?: string,"requested_on"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"round_no"?: number,"star_value"?: number,"stars_awarded"?: number | null,"status"?: Database["public"]['Enums']["review_status"],"summary"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "game_bonus_requests_child_id_workspace_id_fkey"
+      columns: ["child_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_balances"
+      referencedColumns: ["child_id","workspace_id"]
+    },{
+      foreignKeyName: "game_bonus_requests_child_id_workspace_id_fkey"
+      columns: ["child_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_profiles"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "game_bonus_requests_progress_id_workspace_id_fkey"
+      columns: ["progress_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "child_game_progress"
+      referencedColumns: ["id","workspace_id"]
     }
                   ]
                 },"mission_assignments": {
@@ -227,14 +337,14 @@ isOneToOne: false
                   ]
                 },"star_ledger": {
                   Row: {
-                    "amount": number,"child_id": string,"created_at": string,"created_by": string,"entry_type": Database["public"]['Enums']["ledger_entry_type"],"id": string,"reason": string,"redemption_id": string | null,"reverses_entry_id": string | null,"submission_id": string | null,"workspace_id": string
+                    "amount": number,"child_id": string,"created_at": string,"created_by": string,"entry_type": Database["public"]['Enums']["ledger_entry_type"],"game_bonus_request_id": string | null,"id": string,"reason": string,"redemption_id": string | null,"reverses_entry_id": string | null,"submission_id": string | null,"workspace_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount": number,"child_id": string,"created_at"?: string,"created_by": string,"entry_type": Database["public"]['Enums']["ledger_entry_type"],"id"?: string,"reason"?: string,"redemption_id"?: string | null,"reverses_entry_id"?: string | null,"submission_id"?: string | null,"workspace_id": string
+                    "amount": number,"child_id": string,"created_at"?: string,"created_by": string,"entry_type": Database["public"]['Enums']["ledger_entry_type"],"game_bonus_request_id"?: string | null,"id"?: string,"reason"?: string,"redemption_id"?: string | null,"reverses_entry_id"?: string | null,"submission_id"?: string | null,"workspace_id": string
                   }
                   Update: {
-                    "amount"?: number,"child_id"?: string,"created_at"?: string,"created_by"?: string,"entry_type"?: Database["public"]['Enums']["ledger_entry_type"],"id"?: string,"reason"?: string,"redemption_id"?: string | null,"reverses_entry_id"?: string | null,"submission_id"?: string | null,"workspace_id"?: string
+                    "amount"?: number,"child_id"?: string,"created_at"?: string,"created_by"?: string,"entry_type"?: Database["public"]['Enums']["ledger_entry_type"],"game_bonus_request_id"?: string | null,"id"?: string,"reason"?: string,"redemption_id"?: string | null,"reverses_entry_id"?: string | null,"submission_id"?: string | null,"workspace_id"?: string
                   }
                   Relationships: [
                     {
@@ -249,6 +359,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "child_profiles"
       referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "star_ledger_game_bonus_request_id_fkey"
+      columns: ["game_bonus_request_id"]
+isOneToOne: true
+      referencedRelation: "game_bonus_requests"
+      referencedColumns: ["id"]
     },{
       foreignKeyName: "star_ledger_redemption_id_fkey"
       columns: ["redemption_id"]
@@ -358,6 +474,12 @@ isOneToOne: false
 "child_balance_internal":
 { Args: { "p_child": string }; Returns: number
                            },
+"child_effective_limit_minutes_internal":
+{ Args: { "p_child": string,"p_day": string }; Returns: number
+                           },
+"complete_game_round":
+{ Args: { "p_child": string,"p_game_type": string,"p_item_key": string,"p_score": number,"p_state": Json,"p_summary": string }; Returns: Json
+                           },
 "create_family":
 { Args: { "p_display_name"?: string,"p_name": string,"p_parent_pin": string,"p_timezone": string }; Returns: string
                            },
@@ -366,6 +488,18 @@ isOneToOne: false
                            },
 "ensure_assignments":
 { Args: { "p_from": string,"p_to": string,"p_workspace": string }; Returns: undefined
+                           },
+"format_game_time_status_internal":
+{ Args: { "p_bonus_minutes": number,"p_day": string,"p_limit_minutes": number,"p_seconds_used": number }; Returns: Json
+                           },
+"game_heartbeat":
+{ Args: { "p_child": string }; Returns: Json
+                           },
+"game_time_status":
+{ Args: { "p_child": string }; Returns: Json
+                           },
+"grant_game_time":
+{ Args: { "p_child": string,"p_minutes": number,"p_parent_pin": string }; Returns: Json
                            },
 "is_workspace_member":
 { Args: { "p_workspace": string }; Returns: boolean
@@ -379,11 +513,23 @@ isOneToOne: false
 "request_redemption":
 { Args: { "p_child": string,"p_reward": string }; Returns: Json
                            },
+"reset_game_time_today":
+{ Args: { "p_child": string }; Returns: undefined
+                           },
+"review_game_bonus":
+{ Args: { "p_approve": boolean,"p_feedback"?: string,"p_request": string,"p_stars"?: number }; Returns: Json
+                           },
 "review_redemption":
 { Args: { "p_approve": boolean,"p_note"?: string,"p_redemption": string }; Returns: Json
                            },
 "review_submission":
 { Args: { "p_approve": boolean,"p_feedback"?: string,"p_stars"?: number,"p_submission": string }; Returns: Json
+                           },
+"save_child_game_settings":
+{ Args: { "p_bonus_star_value": number,"p_child": string,"p_daily_bonus_cap": number,"p_daily_limit_minutes"?: number,"p_math_level": number,"p_preferred_language": string,"p_reading_level": number,"p_weekend_limit_minutes"?: number }; Returns: undefined
+                           },
+"save_game_progress":
+{ Args: { "p_child": string,"p_game_type": string,"p_item_key": string,"p_percent": number,"p_state": Json }; Returns: string
                            },
 "save_mission":
 { Args: { "p_child_ids": (string)[],"p_description": string,"p_end_on"?: string,"p_is_active": boolean,"p_mission"?: string,"p_recurrence": Database["public"]['Enums']["mission_recurrence"],"p_star_value": number,"p_start_on": string,"p_title": string,"p_weekdays": (number)[],"p_workspace": string }; Returns: string
@@ -405,7 +551,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "assignment_status": "open"|"submitted"|"approved"|"cancelled","ledger_entry_type": "earn"|"spend"|"adjustment"|"reversal","member_role": "owner"|"guardian","mission_recurrence": "once"|"daily"|"weekly","redemption_status": "pending"|"approved"|"declined"|"cancelled","review_status": "pending"|"approved"|"declined","workspace_type": "family"|"school"|"daycare"
+            "assignment_status": "open"|"submitted"|"approved"|"cancelled","ledger_entry_type": "earn"|"spend"|"adjustment"|"reversal"|"game_bonus","member_role": "owner"|"guardian","mission_recurrence": "once"|"daily"|"weekly","redemption_status": "pending"|"approved"|"declined"|"cancelled","review_status": "pending"|"approved"|"declined","workspace_type": "family"|"school"|"daycare"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -525,7 +671,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "assignment_status": ["open", "submitted", "approved", "cancelled"],"ledger_entry_type": ["earn", "spend", "adjustment", "reversal"],"member_role": ["owner", "guardian"],"mission_recurrence": ["once", "daily", "weekly"],"redemption_status": ["pending", "approved", "declined", "cancelled"],"review_status": ["pending", "approved", "declined"],"workspace_type": ["family", "school", "daycare"]
+            "assignment_status": ["open", "submitted", "approved", "cancelled"],"ledger_entry_type": ["earn", "spend", "adjustment", "reversal", "game_bonus"],"member_role": ["owner", "guardian"],"mission_recurrence": ["once", "daily", "weekly"],"redemption_status": ["pending", "approved", "declined", "cancelled"],"review_status": ["pending", "approved", "declined"],"workspace_type": ["family", "school", "daycare"]
           }
         }
 } as const

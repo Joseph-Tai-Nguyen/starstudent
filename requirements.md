@@ -74,6 +74,15 @@
 - **FR-053:** The child experience uses clear, positive, age-appropriate language and avoids shame-based messaging.
 - **FR-054:** Loading, empty, success, error, and slow-network states are implemented for key workflows.
 
+### Play & Learn games and time limits
+- **FR-060:** The child view includes a Play & Learn area optimized for tablets (such as iPad Pro 11") and children aged 5+.
+- **FR-061:** Play & Learn includes Math Challenges (progressive levels with Practice Quest and solo personal-best Star Sprint), with Coloring and English/French Reading & Writing added in subsequent phases.
+- **FR-062:** Game progress is saved automatically in compact form so children can pause and resume later.
+- **FR-063:** Adults can configure separate weekday and weekend daily play time limits per child; only Play & Learn pages count toward and are locked by the limit (Missions and Rewards remain accessible).
+- **FR-064:** Play time is measured server-side via heartbeats; adults can grant extra minutes for the day inline using the rate-limited parent PIN, or reset today's timer from the child's profile.
+- **FR-065:** Consistent with FR-024, completing a game round never awards stars directly: when enabled (daily bonus cap > 0), it creates a pending Play & Learn bonus request for adult approval in Reviews.
+- **FR-066:** Approved game bonuses are recorded in `star_ledger` under a separate `game_bonus` entry type and reported separately from mission `stars_earned` on the dashboard.
+
 ## 3. Non-functional requirements
 
 - **NFR-001 Security:** RLS is enabled on all exposed application tables with explicit policies and grants.

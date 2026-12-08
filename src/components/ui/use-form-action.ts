@@ -8,11 +8,11 @@ import type { ActionState } from "@/lib/errors";
  * `<form action>` is reset by React after every submission; this submits via
  * onSubmit instead and only resets the form on success when asked to.
  */
-export function useFormAction(
-  fn: (prev: ActionState, formData: FormData) => Promise<ActionState>,
+export function useFormAction<TState extends ActionState = ActionState>(
+  fn: (prev: TState, formData: FormData) => Promise<TState>,
   { resetOnSuccess = false }: { resetOnSuccess?: boolean } = {},
 ) {
-  const [state, dispatch, pending] = useActionState(fn, {} as ActionState);
+  const [state, dispatch, pending] = useActionState(fn, {} as Awaited<TState>);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {

@@ -7,8 +7,12 @@ import { buttonClasses } from "@/components/ui/button";
 import { Card, EmptyState, StarCount } from "@/components/ui/misc";
 import { archiveChild, startChildView } from "@/features/children/actions";
 import { AdjustStarsForm, ChildForm } from "@/features/children/forms";
+import { resetGameTimeToday } from "@/features/games/adult-actions";
+import { GameSettingsForm } from "@/features/games/adult-settings-form";
+import { resolveGameSettings } from "@/features/games/settings";
+import { formatPlayedMinutes } from "@/features/games/time";
 import { requireAdult } from "@/lib/auth/session";
-import { formatDateTime } from "@/lib/dates";
+import { addDays, formatDateTime, todayInTimeZone } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Child profile" };
@@ -16,6 +20,7 @@ export const metadata: Metadata = { title: "Child profile" };
 const PAGE_SIZE = 20;
 const ENTRY_LABELS: Record<string, string> = {
   earn: "Mission",
+  game_bonus: "Play & Learn",
   spend: "Reward",
   adjustment: "Adjustment",
   reversal: "Correction",
@@ -29,7 +34,16 @@ export default async function ChildDetailPage({ params, searchParams }: PageProp
   const page = Math.max(1, Number(pageParam) || 1);
 
   const supabase = await createClient();
-  const [{ data: child }, { data: balance }, { data: entries, count }] = await Promise.all([
+  const today = todayInTimeZone(workspace.timezone);
+  const weekAgo = addDays(today, -6);
+
+  const [
+    { data: child },
+    { data: balance },
+    { data: entries, count },
+    { data: gameSettingsRow },
+    { data: weekUsage },
+  ] = await Promise.all([
     supabase
       .from("child_profiles")
       .select("id, display_name, avatar, color, archived_at")
@@ -44,9 +58,26 @@ export default async function ChildDetailPage({ params, searchParams }: PageProp
       .eq("workspace_id", workspace.id)
       .order("created_at", { ascending: false })
       .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1),
+    supabase
+      .from("child_game_settings")
+      .select(
+        "daily_limit_minutes, weekend_limit_minutes, bonus_star_value, daily_bonus_cap, preferred_language, math_level, reading_level",
+      )
+      .eq("child_id", id)
+      .maybeSingle(),
+    supabase
+      .from("child_game_usage_daily")
+      .select("usage_date, seconds_used, bonus_minutes")
+      .eq("child_id", id)
+      .gte("usage_date", weekAgo)
+      .lte("usage_date", today),
   ]);
   if (!child) notFound();
   const totalPages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
+  const gameSettings = resolveGameSettings(gameSettingsRow);
+  const todayUsage = (weekUsage ?? []).find((u) => u.usage_date === today);
+  const todaySeconds = todayUsage?.seconds_used ?? 0;
+  const weekSeconds = (weekUsage ?? []).reduce((sum, u) => sum + u.seconds_used, 0);
 
   return (
     <>
@@ -116,6 +147,23 @@ export default async function ChildDetailPage({ params, searchParams }: PageProp
         <div className="space-y-6">
           {!child.archived_at ? (
             <>
+              <Card>
+                <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h2 className="text-lg font-extrabold">Play &amp; Learn</h2>
+                    <p className="text-sm text-ink-soft">
+                      Today: <strong>{formatPlayedMinutes(todaySeconds)}</strong> · Last 7 days:{" "}
+                      <strong>{formatPlayedMinutes(weekSeconds)}</strong>
+                    </p>
+                  </div>
+                  {todaySeconds > 0 ? (
+                    <form action={resetGameTimeToday.bind(null, child.id)}>
+                      <button className={buttonClasses("secondary", "sm")}>Reset today&apos;s timer</button>
+                    </form>
+                  ) : null}
+                </div>
+                <GameSettingsForm childId={child.id} settings={gameSettings} />
+              </Card>
               <Card>
                 <h2 className="mb-1 text-lg font-extrabold">Adjust stars</h2>
                 <p className="mb-4 text-sm text-ink-soft">

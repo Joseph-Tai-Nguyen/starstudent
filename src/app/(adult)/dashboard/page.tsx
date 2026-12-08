@@ -20,6 +20,7 @@ type ChildMetrics = {
   due_assignments: number;
   completed_due: number;
   stars_earned: number;
+  game_bonus_stars?: number;
   stars_spent: number;
   stars_adjusted: number;
   rewards_redeemed: number;
@@ -32,6 +33,7 @@ type Metrics = Omit<ChildMetrics, "id" | "display_name" | "avatar" | "color" | "
   timezone: string;
   today: string;
   pending_reviews: number;
+  pending_game_bonuses?: number;
   pending_redemptions: number;
   children: ChildMetrics[];
 };
@@ -134,20 +136,22 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         </EmptyState>
       ) : (
         <>
-          {m.pending_reviews + m.pending_redemptions > 0 ? (
+          {m.pending_reviews + (m.pending_game_bonuses ?? 0) + m.pending_redemptions > 0 ? (
             <Link
               href="/reviews"
               className="mb-6 flex items-center justify-between rounded-2xl bg-star-soft p-4 font-bold text-amber-900 hover:bg-amber-100"
             >
               <span>
-                {m.pending_reviews} {m.pending_reviews === 1 ? "mission" : "missions"} and {m.pending_redemptions}{" "}
+                {m.pending_reviews} {m.pending_reviews === 1 ? "mission" : "missions"},{" "}
+                {m.pending_game_bonuses ?? 0}{" "}
+                {(m.pending_game_bonuses ?? 0) === 1 ? "game bonus" : "game bonuses"}, and {m.pending_redemptions}{" "}
                 {m.pending_redemptions === 1 ? "reward request" : "reward requests"} waiting for you
               </span>
               <span aria-hidden="true">→</span>
             </Link>
           ) : null}
 
-          <dl className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <dl className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {[
               { label: "Missions completed", value: m.missions_completed },
               {
@@ -155,14 +159,22 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                 value: rate(m.completed_due, m.due_assignments),
                 note: m.due_assignments > 0 ? `${m.completed_due} of ${m.due_assignments} due` : "No missions were due",
               },
-              { label: "Stars earned", value: m.stars_earned },
+              { label: "Stars earned", value: m.stars_earned, note: "From missions" },
+              { label: "Game bonus stars", value: m.game_bonus_stars ?? 0, note: "From Play & Learn" },
               { label: "Stars spent", value: m.stars_spent },
               { label: "Rewards redeemed", value: m.rewards_redeemed },
               {
                 label: "Adjustments",
                 value: m.stars_adjusted > 0 ? `+${m.stars_adjusted}` : m.stars_adjusted,
               },
-              { label: "Waiting for review", value: m.pending_reviews, note: "Right now" },
+              {
+                label: "Waiting for review",
+                value: m.pending_reviews + (m.pending_game_bonuses ?? 0),
+                note:
+                  (m.pending_game_bonuses ?? 0) > 0
+                    ? `${m.pending_reviews} missions · ${m.pending_game_bonuses} game`
+                    : "Right now",
+              },
               { label: "Reward requests", value: m.pending_redemptions, note: "Right now" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-line bg-white p-4">
@@ -182,6 +194,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                   <th scope="col" className="px-3 py-2 text-right font-bold">Completed</th>
                   <th scope="col" className="px-3 py-2 text-right font-bold">Rate</th>
                   <th scope="col" className="px-3 py-2 text-right font-bold">Earned</th>
+                  <th scope="col" className="px-3 py-2 text-right font-bold">Game</th>
                   <th scope="col" className="px-3 py-2 text-right font-bold">Spent</th>
                   <th scope="col" className="py-2 pl-3 text-right font-bold">Balance now</th>
                 </tr>
@@ -197,6 +210,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                     <td className="px-3 py-2.5 text-right">{c.missions_completed}</td>
                     <td className="px-3 py-2.5 text-right">{rate(c.completed_due, c.due_assignments)}</td>
                     <td className="px-3 py-2.5 text-right">{c.stars_earned}</td>
+                    <td className="px-3 py-2.5 text-right">{c.game_bonus_stars ?? 0}</td>
                     <td className="px-3 py-2.5 text-right">{c.stars_spent}</td>
                     <td className="py-2.5 pl-3 text-right font-extrabold">★ {c.balance}</td>
                   </tr>
@@ -228,6 +242,10 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
               <div>
                 <dt className="inline font-bold text-ink">Stars earned / spent: </dt>
                 <dd className="inline">stars from approved missions, and stars spent on approved rewards, during the period.</dd>
+              </div>
+              <div>
+                <dt className="inline font-bold text-ink">Game bonus stars: </dt>
+                <dd className="inline">stars from Play &amp; Learn rounds that you approved in Reviews during the period.</dd>
               </div>
               <div>
                 <dt className="inline font-bold text-ink">Adjustments: </dt>
