@@ -1,0 +1,42 @@
+# Open-Source & Public-Domain Content
+
+Mission Stars bundles all kid-facing learning assets locally in `public/` or typed modules so there are **no runtime third-party requests, no ads, and no tracking**.
+
+## Coloring Studio Pages (`public/coloring/`)
+
+All bundled coloring pages are **Public Domain (`PD`)** educational line drawings originally donated by **Pearson Scott Foresman** to Wikimedia Commons. Every file was verified visually to confirm clean, kid-appropriate line art without copyrighted characters or text labels.
+
+| ID | Title (EN / FR) | Category | Author | License | Source |
+| --- | --- | --- | --- | --- | --- |
+| `friendly-cat` | Friendly Cat / Chat curieux | Animals | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Siamese_Cat_(PSF).png) |
+| `african-elephant` | Elephant / Éléphant | Animals | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:African_elephant_(PSF).png) |
+| `wise-owl` | Wise Owl / Hibou sage | Animals | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Owl_(PSF).png) |
+| `ocean-whale` | Ocean Whale / Baleine | Animals | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whale_(PSF).png) |
+| `magic-unicorn` | Magic Unicorn / Licorne magique | Fairy Tales & Magic | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unicorn_2_(PSF).png) |
+| `storybook-castle` | Storybook Castle / Château de conte | Fairy Tales & Magic | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Castle_(PSF).png) |
+| `royal-crown` | Royal Crown / Couronne royale | Fairy Tales & Magic | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coronet_(PSF).png) |
+| `storybook-dragon` | Storybook Dragon / Dragon magique | Fairy Tales & Magic | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wyvern_(PSF).png) |
+| `space-rocket` | Rocket Launch / Décollage de fusée | Vehicles & Space | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rocket_Takes_Off_(PSF).png) |
+| `steam-train` | Steam Train / Train à vapeur | Vehicles & Space | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cowcatcher_(PSF).png) |
+| `ocean-sailboat` | Sailing Ship / Grand voilier | Vehicles & Space | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bark_-_Ship_(PSF).png) |
+| `triceratops-dino` | Triceratops / Tricératops | Nature & Dinos | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Triceratops_(PSF).png) |
+| `garden-butterfly` | Garden Butterfly / Papillon | Nature & Dinos | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Butterfly_top_PSF.png) |
+| `spring-tulip` | Spring Tulip / Tulipe | Nature & Dinos | Pearson Scott Foresman | PD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tulip_(PSF).png) |
+
+## Importing More Coloring Pages
+
+Use the local Node CLI script `scripts/import-coloring-page.mjs` (never bundled into the web app). It accepts only **CC0-1.0** or **PD** files from `upload.wikimedia.org` or `openclipart.org`, checks file size (≤ 1 MB), sanitizes SVGs (stripping `<script>`, event handlers, `<foreignObject>`, and external references so HTML5 Canvas stays untainted), saves the file under `public/coloring/`, and updates `src/features/games/coloring/catalog.json`.
+
+```bash
+node scripts/import-coloring-page.mjs \
+  --url "https://upload.wikimedia.org/wikipedia/commons/..." \
+  --id "friendly-turtle" \
+  --title-en "Friendly Turtle" \
+  --title-fr "Tortue" \
+  --category animals \
+  --license PD \
+  --author "Author Name" \
+  --source-page "https://commons.wikimedia.org/wiki/File:..."
+```
+
+Always visually inspect every imported file before committing to verify the license, kid appropriateness, and clean closed outlines.

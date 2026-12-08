@@ -1,0 +1,142 @@
+[
+  {
+    "id": "friendly-cat",
+    "titleEn": "Friendly Cat",
+    "titleFr": "Chat curieux",
+    "category": "animals",
+    "file": "/coloring/friendly-cat.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Siamese_Cat_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "african-elephant",
+    "titleEn": "Elephant",
+    "titleFr": "Éléphant",
+    "category": "animals",
+    "file": "/coloring/african-elephant.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:African_elephant_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "wise-owl",
+    "titleEn": "Wise Owl",
+    "titleFr": "Hibou sage",
+    "category": "animals",
+    "file": "/coloring/wise-owl.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Owl_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "ocean-whale",
+    "titleEn": "Ocean Whale",
+    "titleFr": "Baleine",
+    "category": "animals",
+    "file": "/coloring/ocean-whale.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Whale_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "magic-unicorn",
+    "titleEn": "Magic Unicorn",
+    "titleFr": "Licorne magique",
+    "category": "fairytales",
+    "file": "/coloring/magic-unicorn.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Unicorn_2_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "storybook-castle",
+    "titleEn": "Storybook Castle",
+    "titleFr": "Château de conte",
+    "category": "fairytales",
+    "file": "/coloring/storybook-castle.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Castle_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "royal-crown",
+    "titleEn": "Royal Crown",
+    "titleFr": "Couronne royale",
+    "category": "fairytales",
+    "file": "/coloring/royal-crown.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Coronet_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "storybook-dragon",
+    "titleEn": "Storybook Dragon",
+    "titleFr": "Dragon magique",
+    "category": "fairytales",
+    "file": "/coloring/storybook-dragon.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wyvern_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "space-rocket",
+    "titleEn": "Rocket Launch",
+    "titleFr": "Décollage de fusée",
+    "category": "vehicles",
+    "file": "/coloring/space-rocket.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Rocket_Takes_Off_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "steam-train",
+    "titleEn": "Steam Train",
+    "titleFr": "Train à vapeur",
+    "category": "vehicles",
+    "file": "/coloring/steam-train.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cowcatcher_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "ocean-sailboat",
+    "titleEn": "Sailing Ship",
+    "titleFr": "Grand voilier",
+    "category": "vehicles",
+    "file": "/coloring/ocean-sailboat.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bark_-_Ship_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "triceratops-dino",
+    "titleEn": "Triceratops",
+    "titleFr": "Tricératops",
+    "category": "nature",
+    "file": "/coloring/triceratops-dino.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Triceratops_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "garden-butterfly",
+    "titleEn": "Garden Butterfly",
+    "titleFr": "Papillon",
+    "category": "nature",
+    "file": "/coloring/garden-butterfly.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Butterfly_top_PSF.png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  },
+  {
+    "id": "spring-tulip",
+    "titleEn": "Spring Tulip",
+    "titleFr": "Tulipe",
+    "category": "nature",
+    "file": "/coloring/spring-tulip.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tulip_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "license": "PD"
+  }
+]
