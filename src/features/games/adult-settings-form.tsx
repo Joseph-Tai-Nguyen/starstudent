@@ -6,6 +6,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { useFormAction } from "@/components/ui/use-form-action";
 import { saveGameSettings } from "./adult-actions";
 import { MATH_LEVEL_INFO } from "./catalog";
+import { READING_LEVEL_INFO } from "./literacy/datasets/types";
 import type { ChildGameSettings } from "./settings";
 
 const LIMIT_OPTIONS = [
@@ -53,7 +54,6 @@ export function GameSettingsForm({
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormMessage state={state} />
-      <input type="hidden" name="readingLevel" value={settings.reading_level} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
@@ -153,7 +153,7 @@ export function GameSettingsForm({
       <Field
         id="preferredLanguage"
         label="Reading & writing language"
-        hint="Used by upcoming English & French games."
+        hint="Choose English, Français, or both."
         errors={errors?.preferredLanguage}
       >
         <select
@@ -164,6 +164,25 @@ export function GameSettingsForm({
           <option value="both">English &amp; Français</option>
           <option value="en">English only</option>
           <option value="fr">Français only</option>
+        </select>
+      </Field>
+
+      <Field
+        id="readingLevel"
+        label="Starting Reading & Writing level"
+        hint="Kids can also explore other levels as they grow."
+        errors={errors?.readingLevel}
+      >
+        <select
+          {...fieldProps("readingLevel", errors)}
+          defaultValue={String(settings.reading_level)}
+          className={inputClasses}
+        >
+          {READING_LEVEL_INFO.map((l) => (
+            <option key={l.level} value={String(l.level)}>
+              Level {l.level} · {l.nameEn} ({l.ageHint}) — {l.summaryEn}
+            </option>
+          ))}
         </select>
       </Field>
 

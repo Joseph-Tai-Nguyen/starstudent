@@ -40,3 +40,9 @@ node scripts/import-coloring-page.mjs \
 ```
 
 Always visually inspect every imported file before committing to verify the license, kid appropriateness, and clean closed outlines.
+
+## English & French Reading Datasets (`src/features/games/literacy/datasets/`)
+
+- **English (`english.ts`)**: Curated early-literacy vocabulary derived from public-domain **Dolch** Pre-Primer / Primer / Grade 1 sight words and classic CVC phonics families, paired with original short beginner sentences and Unicode emoji visual cues.
+- **French (`french.ts`)**: Original curated beginner French word list (everyday vocabulary, common syllables, accented letters `é, è, ê, ç, à, â`) and original short beginner sentences. No proprietary lists are copied.
+- **Read-aloud audio**: Uses the device's built-in Web Speech API (`speechSynthesis`) with `en-CA`/`en-US` and `fr-CA`/`fr-FR` voices on direct user taps — zero third-party audio APIs or tracking.
