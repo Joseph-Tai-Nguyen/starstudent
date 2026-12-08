@@ -12,10 +12,10 @@
 │   │   ├── auth/confirm/route.ts    # email link handler — unused while the app sends no email
 │   │   ├── onboarding/              # create family (name, timezone, parent PIN)
 │   │   ├── (adult)/                 # dashboard, reviews, missions, children, rewards, settings
-│   │   ├── kid/                     # child view: missions, rewards, PIN exit, cookie reset
+│   │   ├── kid/                     # child view: missions, Play & Learn games, rewards, PIN exit, cookie reset
 │   │   └── api/health/route.ts
 │   ├── features/                    # per feature: actions.ts (Server Actions) + client forms
-│   │   ├── auth/  workspaces/  children/  missions/  reviews/  rewards/  kid/
+│   │   ├── auth/  workspaces/  children/  missions/  reviews/  rewards/  kid/  games/
 │   ├── components/
 │   │   ├── ui/                      # Button, Field, Card, SubmitButton, useFormAction…
 │   │   ├── layout/adult-nav.tsx
@@ -51,4 +51,5 @@
 | `mission_submissions` | "I did it!" + adult review |
 | `star_ledger`, `child_balances` | Append-only star history; derived balances |
 | `rewards`, `reward_redemptions` | Catalogue and requests |
+| `child_game_settings`, `child_game_usage_daily`, `child_game_progress`, `game_bonus_requests` | Play & Learn weekday/weekend limits, server-measured usage, save/resume state, and adult-reviewed bonus requests |
 | `create_family`, `save_mission`, `submit_assignment`, `review_submission`, `request_redemption`, `review_redemption`, `adjust_stars`, `verify_parent_pin`, `dashboard_metrics`, … | Transaction-safe domain functions |

@@ -69,7 +69,43 @@ export default function GuidePage() {
         </li>
       </ul>
 
-      <h3>5. Review and celebrate</h3>
+      <h3>5. Play &amp; Learn and daily time limits</h3>
+      <ul>
+        <li>
+          Inside the child view, tap <strong>Play &amp; Learn</strong> for age-appropriate learning games (starting with
+          Math Challenges). Progress saves automatically so children can stop and pick up right where they left off.
+        </li>
+        <li>
+          On a child&apos;s <strong>Profile &amp; stars</strong> page, set separate <strong>weekday</strong> and{" "}
+          <strong>weekend</strong> daily play limits (default: 30 minutes). Only time spent in Play &amp; Learn counts;
+          Missions and Rewards stay open when play time finishes.
+        </li>
+        <li>
+          Need a few extra minutes today? Tap <strong>Grown-up: Add more play time</strong> on the &quot;Time&apos;s
+          up&quot; screen and enter your parent PIN to add 10, 15, or 30 minutes without leaving the child view.
+        </li>
+        <li>
+          Finished rounds can send a <strong>Play &amp; Learn bonus</strong> request (up to the daily cap you choose;
+          set it to 0 for trophies only). Like missions, bonus stars are only added after you approve them in{" "}
+          <strong>Reviews</strong>.
+        </li>
+      </ul>
+
+      <h3>6. Using an iPad or tablet (Add to Home Screen &amp; Guided Access)</h3>
+      <ul>
+        <li>
+          <strong>Full-screen app:</strong> in Safari on iPad, tap the Share button →{" "}
+          <strong>Add to Home Screen</strong>. Opening from the Home Screen hides browser bars and gives kids extra
+          room to play.
+        </li>
+        <li>
+          <strong>Guided Access (recommended for young kids):</strong> the child-view PIN keeps grown-up pages inside
+          {site.name} out of reach, but iPadOS <strong>Guided Access</strong> (Settings → Accessibility → Guided
+          Access) locks the iPad itself to this app so curious taps can&apos;t leave the screen.
+        </li>
+      </ul>
+
+      <h3>7. Review and celebrate</h3>
       <ul>
         <li>
           When your child taps &quot;I did it!&quot;, it shows up in <strong>Reviews</strong> (a yellow dot tells you
@@ -86,7 +122,7 @@ export default function GuidePage() {
         <li>Reward requests show up in Reviews too. Approving one spends the stars.</li>
       </ul>
 
-      <h3>6. Check progress</h3>
+      <h3>8. Check progress</h3>
       <ul>
         <li>
           The <strong>Dashboard</strong> shows missions completed, completion rate, and stars earned and spent for the

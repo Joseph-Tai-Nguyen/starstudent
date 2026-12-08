@@ -1,0 +1,70 @@
+import type { GameType } from "@/lib/validation";
+
+export const MATH_LEVEL_INFO = [
+  { level: 1, name: "Explorer", ageHint: "Age 5", summary: "Counting 1–10 & adding to 10" },
+  { level: 2, name: "Builder", ageHint: "Age 6", summary: "Adding & subtracting to 20, skip-counting" },
+  { level: 3, name: "Rocket", ageHint: "Age 7", summary: "Place value, +/− to 100 & story problems" },
+  { level: 4, name: "Comet", ageHint: "Age 8", summary: "Times tables (2, 3, 4, 5, 10) & sharing" },
+  { level: 5, name: "Supernova", ageHint: "Age 9+", summary: "Mixed mental math & fractions" },
+] as const;
+
+export const GAME_TYPE_LABELS: Record<GameType, { title: string; icon: string; href: string }> = {
+  math: { title: "Math Challenges", icon: "🔢", href: "/kid/games/math" },
+  coloring: { title: "Coloring Studio", icon: "🎨", href: "/kid/games/coloring" },
+  reading_en: { title: "English Reading", icon: "📖", href: "/kid/games/reading" },
+  reading_fr: { title: "Lecture (Français)", icon: "📖", href: "/kid/games/reading" },
+  writing_en: { title: "English Writing", icon: "✏️", href: "/kid/games/writing" },
+  writing_fr: { title: "Écriture (Français)", icon: "✏️", href: "/kid/games/writing" },
+};
+
+/**
+ * Build a trusted, server-side bonus summary shown to parents in Reviews and
+ * recorded as the reason on star_ledger upon approval.
+ */
+export function buildBonusSummary(input: {
+  gameType: GameType;
+  itemKey: string;
+  score: number;
+  total?: number;
+  level?: number;
+  mode?: "practice" | "sprint" | "coloring" | "reading" | "writing";
+}): string {
+  if (input.gameType === "math") {
+    const lvl = input.level ?? parseLevelFromKey(input.itemKey) ?? 1;
+    const lvlInfo = MATH_LEVEL_INFO.find((l) => l.level === lvl) ?? MATH_LEVEL_INFO[0];
+    if (input.mode === "sprint" || input.itemKey.startsWith("sprint")) {
+      return `Math · Level ${lvlInfo.level} Star Sprint (${input.score} right)`;
+    }
+    const outOf = input.total ? ` (${input.score}/${input.total})` : ` (${input.score} right)`;
+    return `Math · Level ${lvlInfo.level} Practice Quest${outOf}`;
+  }
+
+  const meta = GAME_TYPE_LABELS[input.gameType];
+  return `${meta.title} · Completed round`;
+}
+
+function parseLevelFromKey(itemKey: string): number | null {
+  const m = /-l([1-5])$/.exec(itemKey);
+  return m ? Number(m[1]) : null;
+}
+
+/** Friendly label for a saved progress item shown in "Continue where you left off". */
+export function describeContinueItem(gameType: GameType, itemKey: string, progressPercent: number) {
+  const base = GAME_TYPE_LABELS[gameType];
+  if (gameType === "math") {
+    const lvl = parseLevelFromKey(itemKey);
+    const lvlName = MATH_LEVEL_INFO.find((l) => l.level === lvl)?.name;
+    return {
+      title: lvl ? `Math Level ${lvl}${lvlName ? ` · ${lvlName}` : ""}` : base.title,
+      subtitle: `${progressPercent}% done — tap to continue`,
+      icon: base.icon,
+      href: lvl ? `/kid/games/math?level=${lvl}&resume=1` : base.href,
+    };
+  }
+  return {
+    title: base.title,
+    subtitle: `${progressPercent}% done — tap to continue`,
+    icon: base.icon,
+    href: base.href,
+  };
+}

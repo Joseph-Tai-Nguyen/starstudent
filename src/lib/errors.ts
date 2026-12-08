@@ -22,6 +22,11 @@ const DB_ERROR_MESSAGES: Record<string, string> = {
   redemption_not_pending: "That request was already handled.",
   reason_required: "Add a short reason for the adjustment.",
   invalid_date_range: "Choose a date range of one year or less.",
+  invalid_game_settings: "Check the Play & Learn settings and try again.",
+  invalid_time_extension: "Choose between 5 and 120 extra minutes.",
+  state_too_large: "That drawing is too big to save. Try clearing a few strokes.",
+  game_round_not_in_progress: "That round was already finished.",
+  bonus_not_found: "That bonus request couldn't be found.",
 };
 
 /**

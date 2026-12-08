@@ -9,7 +9,7 @@ export default async function AdultLayout({ children }: { children: React.ReactN
   const { workspace } = await requireAdult();
   const supabase = await createClient();
 
-  const [submissions, redemptions] = await Promise.all([
+  const [submissions, redemptions, gameBonuses] = await Promise.all([
     supabase
       .from("mission_submissions")
       .select("id", { count: "exact", head: true })
@@ -20,8 +20,13 @@ export default async function AdultLayout({ children }: { children: React.ReactN
       .select("id", { count: "exact", head: true })
       .eq("workspace_id", workspace.id)
       .eq("status", "pending"),
+    supabase
+      .from("game_bonus_requests")
+      .select("id", { count: "exact", head: true })
+      .eq("workspace_id", workspace.id)
+      .eq("status", "pending"),
   ]);
-  const pendingCount = (submissions.count ?? 0) + (redemptions.count ?? 0);
+  const pendingCount = (submissions.count ?? 0) + (redemptions.count ?? 0) + (gameBonuses.count ?? 0);
 
   return (
     <div className="flex flex-1 flex-col">

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/ui/misc";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { useFormAction } from "@/components/ui/use-form-action";
+import type { ActionState } from "@/lib/errors";
 import { exitChildView, requestReward, submitMission } from "./actions";
 
 export function DidItButton({ assignmentId }: { assignmentId: string }) {
@@ -34,15 +35,39 @@ export function AskRewardButton({ rewardId, label }: { rewardId: string; label: 
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
+type PinPadProps<TState extends ActionState = ActionState> = {
+  action?: (prev: TState, formData: FormData) => Promise<TState>;
+  submitLabel?: string;
+  extraFields?: Record<string, string | number>;
+  onSuccess?: (state: TState) => void;
+};
+
 /** Large keypad for entering the parent PIN on phones and tablets. */
-export function PinPad() {
-  const { state, pending, onSubmit } = useFormAction(exitChildView);
+export function PinPad<TState extends ActionState = ActionState>({
+  action,
+  submitLabel = "Unlock grown-up mode",
+  extraFields,
+  onSuccess,
+}: PinPadProps<TState> = {}) {
+  const fn = (action ?? exitChildView) as (prev: TState, formData: FormData) => Promise<TState>;
+  const { state, pending, onSubmit } = useFormAction(fn);
   const [pin, setPin] = useState("");
   const press = (d: string) => setPin((p) => (p.length < 6 ? p + d : p));
+
+  useEffect(() => {
+    if (state.ok) {
+      onSuccess?.(state);
+    }
+  }, [state, onSuccess]);
 
   return (
     <form onSubmit={onSubmit} className="mx-auto max-w-xs space-y-4">
       <input type="hidden" name="pin" value={pin} />
+      {extraFields
+        ? Object.entries(extraFields).map(([k, v]) => (
+            <input key={k} type="hidden" name={k} value={String(v)} />
+          ))
+        : null}
       <div
         aria-live="polite"
         aria-label={`${pin.length} digits entered`}
@@ -59,14 +84,33 @@ export function PinPad() {
       <FormMessage state={state} />
       <div className="grid grid-cols-3 gap-3">
         {KEYS.map((k) => (
-          <Button key={k} type="button" variant="secondary" size="lg" onClick={() => press(k)} className="text-2xl">
+          <Button
+            key={k}
+            type="button"
+            variant="secondary"
+            size="lg"
+            onClick={() => press(k)}
+            className="kid-touch text-2xl"
+          >
             {k}
           </Button>
         ))}
-        <Button type="button" variant="ghost" size="lg" onClick={() => setPin("")} className="text-white hover:bg-white/10 hover:text-white">
+        <Button
+          type="button"
+          variant="ghost"
+          size="lg"
+          onClick={() => setPin("")}
+          className="kid-touch text-white hover:bg-white/10 hover:text-white"
+        >
           Clear
         </Button>
-        <Button type="button" variant="secondary" size="lg" onClick={() => press("0")} className="text-2xl">
+        <Button
+          type="button"
+          variant="secondary"
+          size="lg"
+          onClick={() => press("0")}
+          className="kid-touch text-2xl"
+        >
           0
         </Button>
         <Button
@@ -75,13 +119,20 @@ export function PinPad() {
           size="lg"
           onClick={() => setPin((p) => p.slice(0, -1))}
           aria-label="Delete last digit"
-          className="text-white hover:bg-white/10 hover:text-white"
+          className="kid-touch text-white hover:bg-white/10 hover:text-white"
         >
           ⌫
         </Button>
       </div>
-      <SubmitButton pending={pending} variant="star" size="lg" className="w-full" disabled={pin.length < 4 || pending} pendingLabel="Checking…">
-        Unlock grown-up mode
+      <SubmitButton
+        pending={pending}
+        variant="star"
+        size="lg"
+        className="kid-touch w-full"
+        disabled={pin.length < 4 || pending}
+        pendingLabel="Checking…"
+      >
+        {submitLabel}
       </SubmitButton>
     </form>
   );

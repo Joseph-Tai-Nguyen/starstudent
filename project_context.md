@@ -56,6 +56,10 @@ Avoid assuming that a child is globally owned by one adult forever. A child/stud
 - `star_ledger`: immutable audit trail for earn/spend/adjustment events.
 - `rewards`: workspace reward catalogue.
 - `reward_redemptions`: request and approval workflow.
+- `child_game_settings`: per-child Play & Learn weekday/weekend time limits, daily bonus cap, language, and levels.
+- `child_game_usage_daily`: server-measured daily Play & Learn time and PIN-granted bonus minutes.
+- `child_game_progress`: compact save/resume state per child × game × item.
+- `game_bonus_requests`: pending Play & Learn bonus star requests reviewed by adults (recorded in `star_ledger` as `game_bonus`).
 - Future: organizations, sites, classes/groups, enrollments, invitations, guardian links, audit events, notification preferences.
 
 ## Important business rules

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { ChildAvatar } from "@/components/child-avatar";
+import { buttonClasses } from "@/components/ui/button";
 import { Badge, Card, EmptyState, PageHeader, StarCount } from "@/components/ui/misc";
-import { RedemptionReviewForm, SubmissionReviewForm } from "@/features/reviews/review-forms";
+import { approveAllGameBonuses } from "@/features/reviews/actions";
+import { GameBonusReviewForm, RedemptionReviewForm, SubmissionReviewForm } from "@/features/reviews/review-forms";
 import { requireAdult } from "@/lib/auth/session";
 import { formatDate, formatDateTime } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
@@ -12,7 +14,13 @@ export default async function ReviewsPage() {
   const { workspace } = await requireAdult();
   const supabase = await createClient();
 
-  const [{ data: submissions }, { data: redemptions }, { data: recent }] = await Promise.all([
+  const [
+    { data: submissions },
+    { data: gameBonuses },
+    { data: redemptions },
+    { data: recentSubmissions },
+    { data: recentBonuses },
+  ] = await Promise.all([
     supabase
       .from("mission_submissions")
       .select(
@@ -21,6 +29,13 @@ export default async function ReviewsPage() {
       .eq("workspace_id", workspace.id)
       .eq("status", "pending")
       .order("submitted_at")
+      .limit(50),
+    supabase
+      .from("game_bonus_requests")
+      .select("id, summary, star_value, requested_at, child_profiles (display_name, avatar, color)")
+      .eq("workspace_id", workspace.id)
+      .eq("status", "pending")
+      .order("requested_at")
       .limit(50),
     supabase
       .from("reward_redemptions")
@@ -36,13 +51,41 @@ export default async function ReviewsPage() {
       .neq("status", "pending")
       .order("reviewed_at", { ascending: false })
       .limit(10),
+    supabase
+      .from("game_bonus_requests")
+      .select("id, status, reviewed_at, stars_awarded, summary, child_profiles (display_name)")
+      .eq("workspace_id", workspace.id)
+      .neq("status", "pending")
+      .order("reviewed_at", { ascending: false })
+      .limit(10),
   ]);
 
-  const nothingPending = !submissions?.length && !redemptions?.length;
+  const recent = [
+    ...(recentSubmissions ?? []).map((s) => ({
+      id: `m-${s.id}`,
+      label: `${s.child_profiles?.display_name} — ${s.mission_assignments?.missions?.title}`,
+      status: s.status,
+      stars: s.stars_awarded ?? 0,
+      reviewedAt: s.reviewed_at ?? "",
+      declinedLabel: "Sent back",
+    })),
+    ...(recentBonuses ?? []).map((b) => ({
+      id: `g-${b.id}`,
+      label: `${b.child_profiles?.display_name} — 🎮 ${b.summary}`,
+      status: b.status,
+      stars: b.stars_awarded ?? 0,
+      reviewedAt: b.reviewed_at ?? "",
+      declinedLabel: "Declined",
+    })),
+  ]
+    .sort((a, b) => b.reviewedAt.localeCompare(a.reviewedAt))
+    .slice(0, 12);
+
+  const nothingPending = !submissions?.length && !gameBonuses?.length && !redemptions?.length;
 
   return (
     <>
-      <PageHeader title="Reviews" description="Check finished missions and reward requests." />
+      <PageHeader title="Reviews" description="Check finished missions, Play & Learn bonuses, and reward requests." />
 
       {nothingPending ? (
         <EmptyState title="All caught up! 🎉">Nothing is waiting for review right now.</EmptyState>
@@ -80,6 +123,43 @@ export default async function ReviewsPage() {
         </section>
       ) : null}
 
+      {gameBonuses && gameBonuses.length > 0 ? (
+        <section aria-labelledby="game-bonuses-heading" className="mb-8">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 id="game-bonuses-heading" className="text-xl font-extrabold">
+              Play &amp; Learn bonuses ({gameBonuses.length})
+            </h2>
+            {gameBonuses.length > 1 ? (
+              <form action={approveAllGameBonuses}>
+                <button className={buttonClasses("secondary", "sm")}>Approve all ({gameBonuses.length})</button>
+              </form>
+            ) : null}
+          </div>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {gameBonuses.map((g) => {
+              const c = g.child_profiles;
+              return (
+                <li key={g.id}>
+                  <Card className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      {c ? <ChildAvatar avatar={c.avatar} color={c.color} /> : null}
+                      <div className="min-w-0 flex-1">
+                        <p className="font-extrabold">🎮 {g.summary}</p>
+                        <p className="text-sm text-ink-soft">
+                          {c?.display_name} · finished {formatDateTime(g.requested_at, workspace.timezone)}
+                        </p>
+                      </div>
+                      <StarCount value={g.star_value} size="sm" />
+                    </div>
+                    <GameBonusReviewForm requestId={g.id} suggestedStars={g.star_value} />
+                  </Card>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       {redemptions && redemptions.length > 0 ? (
         <section aria-labelledby="rewards-heading" className="mb-8">
           <h2 id="rewards-heading" className="mb-3 text-xl font-extrabold">
@@ -109,25 +189,23 @@ export default async function ReviewsPage() {
         </section>
       ) : null}
 
-      {recent && recent.length > 0 ? (
+      {recent.length > 0 ? (
         <section aria-labelledby="recent-heading">
           <h2 id="recent-heading" className="mb-3 text-xl font-extrabold">
             Recently reviewed
           </h2>
           <Card>
             <ul className="divide-y divide-line">
-              {recent.map((s) => (
-                <li key={s.id} className="flex flex-wrap items-center gap-2 py-2.5">
-                  <span className="flex-1 font-semibold">
-                    {s.child_profiles?.display_name} — {s.mission_assignments?.missions?.title}
-                  </span>
-                  {s.status === "approved" ? (
-                    <Badge tone="good">+{s.stars_awarded ?? 0} stars</Badge>
+              {recent.map((item) => (
+                <li key={item.id} className="flex flex-wrap items-center gap-2 py-2.5">
+                  <span className="flex-1 font-semibold">{item.label}</span>
+                  {item.status === "approved" ? (
+                    <Badge tone="good">+{item.stars} stars</Badge>
                   ) : (
-                    <Badge tone="muted">Sent back</Badge>
+                    <Badge tone="muted">{item.declinedLabel}</Badge>
                   )}
-                  {s.reviewed_at ? (
-                    <span className="text-sm text-ink-soft">{formatDateTime(s.reviewed_at, workspace.timezone)}</span>
+                  {item.reviewedAt ? (
+                    <span className="text-sm text-ink-soft">{formatDateTime(item.reviewedAt, workspace.timezone)}</span>
                   ) : null}
                 </li>
               ))}

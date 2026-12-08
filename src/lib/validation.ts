@@ -110,6 +110,64 @@ export const reviewSchema = z.object({
   feedback: z.string().trim().max(300, "Keep feedback under 300 characters."),
 });
 
+export const GAME_TYPES = ["math", "coloring", "reading_en", "reading_fr", "writing_en", "writing_fr"] as const;
+export type GameType = (typeof GAME_TYPES)[number];
+
+export const GAME_LANGUAGES = ["both", "en", "fr"] as const;
+export type GameLanguage = (typeof GAME_LANGUAGES)[number];
+
+const optionalLimitMinutes = z
+  .union([z.literal(""), z.literal("unlimited"), z.null(), z.undefined(), z.coerce.number()])
+  .transform((v) => (v === "" || v === "unlimited" || v === null || v === undefined ? null : v))
+  .refine((v) => v === null || (Number.isInteger(v) && v >= 5 && v <= 240), {
+    message: "Choose between 5 and 240 minutes, or No limit.",
+  });
+
+export const gameSettingsSchema = z.object({
+  dailyLimitMinutes: optionalLimitMinutes,
+  weekendLimitMinutes: optionalLimitMinutes,
+  bonusStarValue: z.coerce
+    .number("Enter stars per bonus.")
+    .int("Use a whole number.")
+    .min(1, "At least 1 star.")
+    .max(5, "At most 5 stars."),
+  dailyBonusCap: z.coerce
+    .number("Enter daily bonus cap.")
+    .int("Use a whole number.")
+    .min(0, "Cannot be negative.")
+    .max(10, "At most 10 bonuses per day."),
+  preferredLanguage: z.enum(GAME_LANGUAGES, "Choose a language."),
+  mathLevel: z.coerce.number().int().min(1, "Level 1 to 5.").max(5, "Level 1 to 5."),
+  readingLevel: z.coerce.number().int().min(1, "Level 1 to 3.").max(3, "Level 1 to 3."),
+});
+
+export const gameProgressSchema = z.object({
+  gameType: z.enum(GAME_TYPES),
+  itemKey: z.string().regex(/^[a-z0-9:_-]{1,80}$/, "Invalid game item."),
+  progressPercent: z.number().int().min(0).max(100),
+  state: z.record(z.string(), z.unknown()),
+});
+
+export const gameCompleteSchema = z.object({
+  gameType: z.enum(GAME_TYPES),
+  itemKey: z.string().regex(/^[a-z0-9:_-]{1,80}$/, "Invalid game item."),
+  score: z.number().int().min(0).max(10000),
+  total: z.number().int().min(1).max(1000).optional(),
+  level: z.number().int().min(1).max(5).optional(),
+  mode: z.enum(["practice", "sprint", "coloring", "reading", "writing"]).optional(),
+  state: z.record(z.string(), z.unknown()),
+});
+
+export const gameTimeGrantSchema = z.object({
+  pin,
+  minutes: z.coerce.number().int().min(5, "At least 5 minutes.").max(120, "At most 120 minutes."),
+});
+
+export const gameBonusReviewSchema = z.object({
+  stars: z.coerce.number().int().min(0, "Stars can't be negative.").max(5, "At most 5 stars."),
+  feedback: z.string().trim().max(300, "Keep feedback under 300 characters."),
+});
+
 /** Flatten zod issues into { field: [messages] } for forms. */
 export function fieldErrors(error: z.ZodError): Record<string, string[]> {
   const out: Record<string, string[]> = {};

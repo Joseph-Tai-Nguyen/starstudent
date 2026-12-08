@@ -139,7 +139,7 @@ If the production URL Vercel gave you differs from what you put in 1.4 / 2.2, fi
 1. Create a new migration (`npx supabase migration new …`), add pgTAP tests, run `npm run db:reset && npm run db:test` locally, and regenerate types (`npm run db:types`).
 2. If you have a staging project: `npx supabase link --project-ref <staging-ref> && npx supabase db push`, then test a preview deployment.
 3. Production: `npx supabase link --project-ref <prod-ref> && npx supabase db push`.
-4. Push/merge the code. For changes that add things (new tables, columns, functions), push the migration **before** deploying code that uses it. For removals, deploy the code that stops using the old thing first, then migrate.
+4. Push/merge the code. For changes that add things (new tables, columns, functions), push the migration **before** deploying code that uses it. For Play & Learn (Phase 1), ensure both `20261208000000_ledger_game_bonus_type.sql` and `20261208000100_play_and_learn_foundation.sql` are pushed before deploying the app. For removals, deploy the code that stops using the old thing first, then migrate.
 
 Never change production schema by hand in the dashboard — it puts the database out of sync with `supabase/migrations/`.
 
