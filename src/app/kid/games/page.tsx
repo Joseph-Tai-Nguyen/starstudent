@@ -49,6 +49,9 @@ export default async function KidGamesHubPage() {
   const mathCompletions = allProgress
     .filter((p) => p.game_type === "math" && p.item_key !== "profile")
     .reduce((sum, p) => sum + p.completions_count, 0);
+  const coloringCompletions = allProgress
+    .filter((p) => p.game_type === "coloring")
+    .reduce((sum, p) => sum + p.completions_count, 0);
 
   const todayBonuses = bonusRes.data ?? [];
   const pendingCount = todayBonuses.filter((b) => b.status === "pending").length;
@@ -151,6 +154,30 @@ export default async function KidGamesHubPage() {
               </p>
               <span className="mt-5 inline-flex min-h-12 items-center justify-center rounded-2xl bg-star px-5 text-lg font-black text-sky-night group-hover:bg-amber-400">
                 Play Math →
+              </span>
+            </Link>
+
+            <Link
+              href="/kid/games/coloring"
+              className="kid-touch group flex flex-col rounded-3xl bg-white p-6 shadow-xl transition-transform hover:scale-[1.01]"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span aria-hidden="true" className="text-5xl">
+                  🎨
+                </span>
+                {coloringCompletions > 0 ? (
+                  <span className="rounded-full bg-star-soft px-3 py-1 text-sm font-black text-amber-950">
+                    🏆 {coloringCompletions} {coloringCompletions === 1 ? "picture" : "pictures"}
+                  </span>
+                ) : null}
+              </div>
+              <h3 className="mt-4 text-2xl font-black text-ink">Coloring Studio</h3>
+              <p className="mt-1 flex-1 text-base font-semibold text-ink-soft">
+                Tap-to-fill paint bucket, crayons, rainbow brush, and Apple Pencil drawing across Animals, Fairy Tales,
+                Vehicles, and Dinos!
+              </p>
+              <span className="mt-5 inline-flex min-h-12 items-center justify-center rounded-2xl bg-star px-5 text-lg font-black text-sky-night group-hover:bg-amber-400">
+                Start Coloring →
               </span>
             </Link>
           </div>

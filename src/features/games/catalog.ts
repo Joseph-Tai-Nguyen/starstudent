@@ -1,4 +1,5 @@
 import type { GameType } from "@/lib/validation";
+import { getColoringPage } from "./coloring/catalog";
 
 export const MATH_LEVEL_INFO = [
   { level: 1, name: "Explorer", ageHint: "Age 5", summary: "Counting 1–10 & adding to 10" },
@@ -39,6 +40,11 @@ export function buildBonusSummary(input: {
     return `Math · Level ${lvlInfo.level} Practice Quest${outOf}`;
   }
 
+  if (input.gameType === "coloring") {
+    const page = getColoringPage(input.itemKey);
+    return page ? `Coloring · ${page.titleEn}` : "Coloring Studio · Artwork finished";
+  }
+
   const meta = GAME_TYPE_LABELS[input.gameType];
   return `${meta.title} · Completed round`;
 }
@@ -59,6 +65,15 @@ export function describeContinueItem(gameType: GameType, itemKey: string, progre
       subtitle: `${progressPercent}% done — tap to continue`,
       icon: base.icon,
       href: lvl ? `/kid/games/math?level=${lvl}&resume=1` : base.href,
+    };
+  }
+  if (gameType === "coloring") {
+    const page = getColoringPage(itemKey);
+    return {
+      title: page ? `Coloring: ${page.titleEn}` : base.title,
+      subtitle: "Tap to finish your artwork!",
+      icon: base.icon,
+      href: page ? `/kid/games/coloring/${page.id}` : base.href,
     };
   }
   return {
