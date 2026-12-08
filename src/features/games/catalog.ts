@@ -45,6 +45,14 @@ export function buildBonusSummary(input: {
     return page ? `Coloring · ${page.titleEn}` : "Coloring Studio · Artwork finished";
   }
 
+  if (input.gameType === "reading_en" || input.gameType === "reading_fr") {
+    const lvl = input.level ?? parseLevelFromKey(input.itemKey) ?? 1;
+    const outOf = input.total ? ` (${input.score}/${input.total})` : ` (${input.score} right)`;
+    return input.gameType === "reading_fr"
+      ? `Lecture (Français) · Niveau ${lvl}${outOf}`
+      : `English Reading · Level ${lvl}${outOf}`;
+  }
+
   const meta = GAME_TYPE_LABELS[input.gameType];
   return `${meta.title} · Completed round`;
 }
@@ -74,6 +82,16 @@ export function describeContinueItem(gameType: GameType, itemKey: string, progre
       subtitle: "Tap to finish your artwork!",
       icon: base.icon,
       href: page ? `/kid/games/coloring/${page.id}` : base.href,
+    };
+  }
+  if (gameType === "reading_en" || gameType === "reading_fr") {
+    const lvl = parseLevelFromKey(itemKey) ?? 1;
+    const isFr = gameType === "reading_fr";
+    return {
+      title: isFr ? `Lecture (Français) · Niveau ${lvl}` : `English Reading · Level ${lvl}`,
+      subtitle: `${progressPercent}% done — tap to continue`,
+      icon: base.icon,
+      href: `/kid/games/reading?lang=${isFr ? "fr" : "en"}&level=${lvl}&resume=1`,
     };
   }
   return {

@@ -73,8 +73,8 @@ export default function GuidePage() {
       <ul>
         <li>
           Inside the child view, tap <strong>Play &amp; Learn</strong> for age-appropriate learning games (Math
-          Challenges and the Coloring Studio, with Apple Pencil support on iPad). Progress saves automatically so
-          children can stop and pick up right where they left off.
+          Challenges, Coloring Studio with Apple Pencil support, and English &amp; French Reading Challenges). Progress
+          saves automatically so children can stop and pick up right where they left off.
         </li>
         <li>
           On a child&apos;s <strong>Profile &amp; stars</strong> page, set separate <strong>weekday</strong> and{" "}
