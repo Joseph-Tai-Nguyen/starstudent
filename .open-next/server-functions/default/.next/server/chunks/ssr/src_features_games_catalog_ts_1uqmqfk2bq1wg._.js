@@ -1,0 +1,3 @@
+module.exports=[31570,a=>{"use strict";a.s(["f",0,[{level:1,name:"Explorer",ageHint:"Age 5",summary:"Counting 1–10 & adding to 10"},{level:2,name:"Builder",ageHint:"Age 6",summary:"Adding & subtracting to 20, skip-counting"},{level:3,name:"Rocket",ageHint:"Age 7",summary:"Place value, +/− to 100 & story problems"},{level:4,name:"Comet",ageHint:"Age 8",summary:"Times tables (2, 3, 4, 5, 10) & sharing"},{level:5,name:"Supernova",ageHint:"Age 9+",summary:"Mixed mental math & fractions"}]])}];
+
+//# sourceMappingURL=src_features_games_catalog_ts_1uqmqfk2bq1wg._.js.map

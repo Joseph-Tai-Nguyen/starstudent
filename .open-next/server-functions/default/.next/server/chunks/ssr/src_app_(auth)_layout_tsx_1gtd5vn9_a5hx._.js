@@ -1,0 +1,3 @@
+module.exports=[90430,a=>{"use strict";var b=a.i(7997),c=a.i(95936),d=a.i(80801);a.s(["default",0,function({children:a}){return(0,b.jsxs)("main",{className:"flex flex-1 flex-col items-center bg-sky-night px-4 py-10",children:[(0,b.jsxs)(c.default,{href:"/",className:"mb-8 text-xl font-extrabold text-white",children:[(0,b.jsx)("span",{className:"text-star","aria-hidden":"true",children:"★"})," Mission Stars"]}),(0,b.jsx)("div",{className:"w-full max-w-md rounded-3xl bg-white p-6 shadow-xl sm:p-8",children:a}),(0,b.jsx)(d.f,{tone:"dark",className:"mt-auto pt-10"})]})}])},67782,function(a){a.n(a.i(90430))}];
+
+//# sourceMappingURL=src_app_%28auth%29_layout_tsx_1gtd5vn9_a5hx._.js.map

@@ -1,0 +1,3 @@
+module.exports=[96501,a=>{"use strict";var b=a.i(29394),c=a.i(12269);a.S([b,"0039b645a2d95262c00849a9641a7e9c9a86c34203,h,40a2bf487b164ce05c1f619af3677a6b7747c51530,j,40ebfef39266b32409b93aaace4fc0489fe4d139f5,c,606ec396f98b14565595ee5dadf83c7898f980bb6d,y",0,c,"600fcbf5a90e7173ecc580f1eda3fed9c3dacb8804,K,607e0ed719ba0f6675668a9adc7522c70f076e3c54,f,6083358e20f11a51c3f1b8763f4cfc3d1ba9399497,E"],96501)}];
+
+//# sourceMappingURL=_next-internal_server_app_kid_games_math_page_actions_0jafamru4qov-.js.map

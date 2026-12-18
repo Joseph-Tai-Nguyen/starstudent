@@ -1,0 +1,3 @@
+module.exports=[64327,a=>{"use strict";var b=a.i(29394),c=a.i(12269);a.S([b,"0039b645a2d95262c00849a9641a7e9c9a86c34203,h,606ec396f98b14565595ee5dadf83c7898f980bb6d,y",0,c,"600fcbf5a90e7173ecc580f1eda3fed9c3dacb8804,K,607e0ed719ba0f6675668a9adc7522c70f076e3c54,f,6083358e20f11a51c3f1b8763f4cfc3d1ba9399497,E"],64327)}];
+
+//# sourceMappingURL=_next-internal_server_app_kid_games_page_actions_0o2cxm8am0lhi.js.map
